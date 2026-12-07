@@ -230,7 +230,7 @@ const SHARED_TASKS = {
   bcvhAuditBag: {
     id: "bcvh-audit-bag",
     group: "Khai thác",
-    title: "Đối kiểm bưu gửi trong túi lớn (Kiểm tra túi lớn)",
+    title: "Đối kiểm bưu gửi trong túi",
     system: "SCS",
     description: "Vào Kiểm tra túi lớn (SCS), quét mã túi lớn nhận từ VHX, quét đối kiểm từng mã kiện con bên trong túi đến khi Xác minh đúng và bấm Hoàn tất kiểm tra.",
     steps: [
@@ -252,7 +252,7 @@ const SHARED_TASKS = {
   bcvhCreateVcc2Trip: {
     id: "bcvh-create-vcc2-trip",
     group: "Giao hàng cho vận chuyển",
-    title: "Tạo chuyến VCC2 tăng cường (nếu cần)",
+    title: "Tạo chuyến tăng cường VCC2",
     system: "TMS",
     description: "Tạo chuyến tăng cường VCC2 (BCVH → KTC1) trên TMS, chọn loại xe tải, tuyến đường VCC2, gán biển số xe & tài xế và bấm Xác nhận phát lệnh.",
     steps: [
@@ -386,7 +386,7 @@ const SHARED_TASKS = {
   scsBagging: {
     id: "scs-bagging",
     group: "Khai thác",
-    title: "Đóng túi nhiều cấp (với bưu gửi đi trong túi)",
+    title: "Đóng bưu gửi vào túi",
     system: "SCS",
     description: "Trên Bàn làm việc quét (SCS): vào Đóng túi nhiều cấp, thiết lập trạm làm việc & quy cách túi lớn, quét mã bưu kiện phân vào ô hướng đi, bấm Đóng → Xác nhận đóng, In nhãn túi và Kết thúc tác vụ phân loại.",
     steps: [
@@ -656,7 +656,7 @@ window.VLP_GUIDE_DATA = {
         {
           id: "bcvh-dispatch-pickup",
           group: "Điều tin thu gom",
-          title: "Điều tin cho bưu tá thu gom",
+          title: "Điều tin thu gom đối với KH nhập App / API",
           system: "FMLM",
           description: "Vào FMLM → Quản lý nhiệm vụ, lọc các nhiệm vụ Chưa phân công, bấm Phân công lại, chọn Nhân viên giao hàng mới, thời gian bắt đầu dự kiến, lý do và xác nhận Đồng ý.",
           steps: [
@@ -682,7 +682,7 @@ window.VLP_GUIDE_DATA = {
         {
           id: "bcvh-pickup-no-order",
           group: "Điều tin thu gom",
-          title: "Tạo & điều tin thu gom không có đơn hàng",
+          title: "Điều tin thu gom đối với KH không nhập App / API",
           system: "FMLM",
           description: "Tạo thủ công nhiệm vụ thu gom không có vận đơn (No Waybill) trên FMLM cho khách hàng không lên đơn trên app, nhập thông tin & vị trí khách hàng, gán bưu tá thu gom và bấm Submit.",
           steps: [
@@ -706,7 +706,7 @@ window.VLP_GUIDE_DATA = {
         {
           id: "bcvh-pickup-scheduled",
           group: "Điều tin thu gom",
-          title: "Tạo tin thu gom theo lịch định kỳ",
+          title: "Lập lịch thu gom đối với KH không nhập App / API",
           system: "FMLM",
           description: "Thiết lập quy tắc thu gom định kỳ (Recurring) theo khách hàng lớn trên FMLM → Quản lý tần suất bưu tá, cấu hình lịch tuần & khung giờ thu gom và bấm Gửi.",
           steps: [
@@ -726,7 +726,7 @@ window.VLP_GUIDE_DATA = {
         {
           id: "bcvh-3",
           group: "Nhận hàng thu gom",
-          title: "Nhận hàng thu gom từ Bưu tá (Bàn giao sau thu gom)",
+          title: "Nhập kho đơn hàng đã thu gom từ bưu tá",
           system: "FMLM",
           description: "Trên Bàn làm việc quét (FMLM): vào Nhập kho → Bàn giao sau thu gom, quét mã vận đơn các bưu gửi bưu tá thu gom mang về bưu cục và bấm Hoàn tất nhập kho.",
           steps: [
@@ -746,7 +746,7 @@ window.VLP_GUIDE_DATA = {
         {
           id: "bcvh-confirm-no-order-qty",
           group: "Nhận hàng thu gom",
-          title: "Xác nhận số lượng đối với tin không có đơn hàng",
+          title: "Xác nhận số lượng đối với tin thu gom KH không nhập App / API",
           system: "FMLM",
           description: "Trên FMLM: vào Tồn kho bưu cục → Bưu tá hoàn trả, mở nhiệm vụ thu gom không có đơn hàng, bấm vào cột Số lượng bưu cục thực nhận, nhập số lượng thực tế và bấm Đồng ý.",
           steps: [
@@ -766,7 +766,7 @@ window.VLP_GUIDE_DATA = {
         {
           id: "bcvh-5",
           group: "Nhận hàng từ vận chuyển",
-          title: "Nhận hàng từ xe VCC3 (từ VHX đóng về)",
+          title: "Nhận hàng từ xe VCC3",
           system: "SCS",
           description: "Vào Bàn làm việc quét (SCS) → Nhập kho, quét số Trip / chọn phiếu chờ nhận hàng, quét từng mã túi lớn / kiện hàng đến khi đạt 100% và bấm Hoàn tất phiếu nhập kho.",
           steps: [
@@ -791,7 +791,7 @@ window.VLP_GUIDE_DATA = {
         {
           id: "bcvh-7",
           group: "Giao hàng cho vận chuyển",
-          title: "Giao túi/kiện lên xe VCC2 & Xác nhận xe đầy",
+          title: "Giao túi/kiện cho xe VCC2",
           system: "SCS",
           description: "Vào Bàn làm việc quét (SCS) → Chất xếp, chọn/quét số Trip xe VCC2, quét từng mã kiện/túi lớn giao lên xe, bấm Xe đầy và xác nhận in phiếu bàn giao.",
           steps: [
