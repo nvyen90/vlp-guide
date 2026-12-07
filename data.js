@@ -538,7 +538,7 @@ window.VLP_GUIDE_DATA = {
       label: "VHX",
       fullName: "Bưu điện Văn hóa Xã (VHX)",
       type: "circle",
-      systems: ["EOMS", "SCS"],
+      systems: ["EOMS", "SCS", "TMS"],
       summary: "Tiếp nhận bưu gửi tại quầy, nhập file số lượng lớn cho KHL, đóng túi/xếp hàng và bàn giao lên xe VCC3.",
       tasks: [
         SHARED_TASKS.eomsCreateSingle,
@@ -601,17 +601,17 @@ window.VLP_GUIDE_DATA = {
       label: "Bưu tá thu gom",
       fullName: "Bưu tá thu gom (Postman App)",
       type: "rect",
-      systems: ["FMLM"],
-      summary: "Nhận tin thu gom trên app FMLM, thực hiện gom đơn có số hiệu hoặc không có số hiệu và mang hàng về BCVH.",
+      systems: ["Postman App"],
+      summary: "Nhận tin thu gom trên Postman App, thực hiện gom đơn có số hiệu hoặc không có số hiệu và mang hàng về BCVH.",
       tasks: [
         {
           id: "bttg-1",
           group: "Thu gom đơn có số hiệu",
           title: "Thu gom đối với KH nhập App",
-          system: "FMLM",
-          description: "Trên App FMLM Bưu tá: vào Công việc → Lấy hàng, bấm Bắt đầu nhiệm vụ có đơn hàng, thực hiện Thanh toán cước (VietQR / Tiền mặt), Quét mã vận đơn (hoặc bấm ... → Thất bại để Báo cáo ngoại lệ) và hoàn tất nhiệm vụ.",
+          system: "Postman App",
+          description: "Trên Postman App: vào Công việc → Lấy hàng, bấm Bắt đầu nhiệm vụ có đơn hàng, thực hiện Thanh toán cước (VietQR / Tiền mặt), Quét mã vận đơn (hoặc bấm ... → Thất bại để Báo cáo ngoại lệ) và hoàn tất nhiệm vụ.",
           steps: [
-            "Mở App FMLM Bưu tá → Tab Công việc: [1] Chọn mục Lấy hàng → Tìm nhiệm vụ có Mã vận đơn (VD: CP630004055VN) → [2] Bấm Bắt đầu (chọn Có xác nhận).",
+            "Mở Postman App → Tab Công việc: [1] Chọn mục Lấy hàng → Tìm nhiệm vụ có Mã vận đơn (VD: CP630004055VN) → [2] Bấm Bắt đầu (chọn Có xác nhận).",
             "Tại màn hình CHI TIẾT NHIỆM VỤ: [1] Bấm Thanh toán (thu cước đơn hàng nếu có), [2] Bấm Quét để quét mã vận đơn thu gom, hoặc [3] Bấm nút ... (nếu cần báo cáo Thất bại / Ngoại lệ).",
             "Màn hình THANH TOÁN ONLINE: Chọn phương thức thanh toán [1] QR Ebanking (VietQR) hoặc [2] Tiền mặt.",
             "Màn hình XÁC NHẬN GIAO DỊCH: Kiểm tra Mã đơn hàng, Số tiền thanh toán → [1] Bấm Xác nhận thanh toán.",
@@ -634,10 +634,10 @@ window.VLP_GUIDE_DATA = {
           id: "bttg-4",
           group: "Thu gom đơn không có số hiệu",
           title: "Thu gom đối với KH không nhập App",
-          system: "FMLM",
-          description: "Trên App FMLM Bưu tá: mở nhiệm vụ lấy hàng không có đơn hàng, bấm Xác nhận tất cả, nhập số lượng bưu gửi thực tế, tên người ký, lấy chữ ký điện tử, chụp ảnh người gửi/hàng và bấm Xác nhận.",
+          system: "Postman App",
+          description: "Trên Postman App: mở nhiệm vụ lấy hàng không có đơn hàng, bấm Xác nhận tất cả, nhập số lượng bưu gửi thực tế, tên người ký, lấy chữ ký điện tử, chụp ảnh người gửi/hàng và bấm Xác nhận.",
           steps: [
-            "Mở App FMLM Bưu tá → Tab Công việc: [1] Chọn mục Lấy hàng → Tìm nhiệm vụ không có đơn hàng (VD: P26120500000044) → [2] Bấm Bắt đầu (chọn Có xác nhận).",
+            "Mở Postman App → Tab Công việc: [1] Chọn mục Lấy hàng → Tìm nhiệm vụ không có đơn hàng (VD: P26120500000044) → [2] Bấm Bắt đầu (chọn Có xác nhận).",
             "Tại màn hình CHI TIẾT NHIỆM VỤ (hiển thị Không có đơn hàng): [1] Bấm nút Xác nhận tất cả ở dưới cùng.",
             "Màn hình CONFIRM: [1] Nhập số bưu gửi * thực tế thu gom (dùng nút - / +, VD: 6) → [2] Nhập tên Người ký * & chọn Quan hệ với người gửi *.",
             "Kéo xuống dưới: [1] Tại mục Biên nhận bấm Chạm để ký (lấy chữ ký khách hàng) → [2] Tại mục Ảnh người gửi * bấm + Tải lên để chụp ảnh.",
@@ -661,16 +661,16 @@ window.VLP_GUIDE_DATA = {
         {
           id: "bttg-express-local",
           title: "Thu gom & phát đơn nội hạt (dịch vụ siêu tốc)",
-          system: "FMLM",
-          description: "Quy trình bưu tá thu gom và phát trực tiếp đơn nội hạt dịch vụ siêu tốc trên App FMLM.",
+          system: "Postman App",
+          description: "Quy trình bưu tá thu gom và phát trực tiếp đơn nội hạt dịch vụ siêu tốc trên Postman App.",
           steps: [],
           images: []
         },
         {
           id: "bttg-self-create",
           title: "Tự lên đơn đối với tin thu gom KH không nhập App",
-          system: "FMLM",
-          description: "Bưu tá tự tạo đơn hàng và in vận đơn trực tiếp trên App FMLM đối với tin thu gom không có đơn hàng.",
+          system: "Postman App",
+          description: "Bưu tá tự tạo đơn hàng và in vận đơn trực tiếp trên Postman App đối với tin thu gom không có đơn hàng.",
           steps: [],
           images: []
         }
@@ -1033,17 +1033,17 @@ window.VLP_GUIDE_DATA = {
       label: "Bưu tá phát",
       fullName: "Bưu tá phát hàng (Postman App)",
       type: "rect",
-      systems: ["FMLM"],
-      summary: "Tác nghiệp phát hàng trên App FMLM Bưu tá.",
+      systems: ["Postman App"],
+      summary: "Tác nghiệp phát hàng trên Postman App.",
       tasks: [
         {
           id: "btp-success",
           group: "Phát thành công",
           title: "Phát thành công",
-          system: "FMLM",
+          system: "Postman App",
           description: "Quét mã vận đơn nhận đi phát, bấm Bắt đầu, chọn Ký → Self Sign, lấy chữ ký điện tử, chụp ảnh giao hàng (Receiver Photo) và bấm Xác nhận hoàn thành.",
           steps: [
-            "Mở App FMLM → Quét mã vận đơn nhận hàng đi phát: [1] Bấm Xác nhận (chọn Có trong hộp thoại Hoàn tất quét).",
+            "Mở Postman App → Quét mã vận đơn nhận hàng đi phát: [1] Bấm Xác nhận (chọn Có trong hộp thoại Hoàn tất quét).",
             "Vào tab Công việc: [1] Chọn mục Giao hàng → Tìm đơn hàng → [2] Bấm Bắt đầu (chọn Có xác nhận).",
             "Trong CHI TIẾT NHIỆM VỤ: Bấm nút Ký → Tại mục CHỌN LOẠI CHỮ KÝ [1] chọn Self Sign.",
             "Trên màn hình KÝ TRỰC TIẾP: [1] Kiểm tra Người ký & Quan hệ với người nhận → [2] Bấm Chạm để ký (khách hàng ký xong bấm Xác nhận).",
@@ -1064,8 +1064,8 @@ window.VLP_GUIDE_DATA = {
           id: "btp-cod",
           group: "Phát thành công",
           title: "Phát thành công COD",
-          system: "FMLM",
-          description: "Quy trình bưu tá thực hiện phát hàng có thu hộ COD trên App FMLM: mở nhiệm vụ giao hàng COD, bấm Thanh toán, chọn VietQR hoặc Tiền mặt và bấm Xác nhận thanh toán.",
+          system: "Postman App",
+          description: "Quy trình bưu tá thực hiện phát hàng có thu hộ COD trên Postman App: mở nhiệm vụ giao hàng COD, bấm Thanh toán, chọn VietQR hoặc Tiền mặt và bấm Xác nhận thanh toán.",
           steps: [
             "Tab Công việc: [1] Chọn mục Giao hàng → Tìm đơn hàng COD (VD: CP630005039VN) → [2] Bấm Bắt đầu (chọn Có xác nhận).",
             "Trong CHI TIẾT NHIỆM VỤ: [1] Kiểm tra Yêu cầu VAS (Phát hàng thu tiền COD) và Số tiền phí (VD: 500.000 đ) → [2] Bấm nút Thanh toán.",
@@ -1084,7 +1084,7 @@ window.VLP_GUIDE_DATA = {
           id: "btp-partial",
           group: "Phát thành công",
           title: "Phát thành công 1 phần",
-          system: "FMLM",
+          system: "Postman App",
           description: "Thực hiện phát 1 phần cho đơn hàng nhiều kiện/sản phẩm: chọn Hoàn trả các kiện từ chối nhận, nhập lý do, mô tả, chụp ảnh bằng chứng và bấm Gửi.",
           steps: [
             "Tab Công việc: [1] Chọn Giao hàng → Tìm đơn hàng phát 1 phần (VD: CP620004039VN) → [2] Bấm Bắt đầu (chọn Có).",
@@ -1108,8 +1108,8 @@ window.VLP_GUIDE_DATA = {
           id: "btp-inspect",
           group: "Phát thành công",
           title: "Phát đồng kiểm",
-          system: "FMLM",
-          description: "Quy trình bưu tá thực hiện phát hàng đồng kiểm số lượng bưu gửi trên App FMLM: xác nhận đồng kiểm, ký Biên bản giao nhận PDF, ký Biên nhận trên ứng dụng, chụp ảnh giao hàng và bấm Xác nhận.",
+          system: "Postman App",
+          description: "Quy trình bưu tá thực hiện phát hàng đồng kiểm số lượng bưu gửi trên Postman App: xác nhận đồng kiểm, ký Biên bản giao nhận PDF, ký Biên nhận trên ứng dụng, chụp ảnh giao hàng và bấm Xác nhận.",
           steps: [
             "Trong màn hình CHI TIẾT NHIỆM VỤ: [1] Kiểm tra Yêu cầu VAS (Đồng kiểm số lượng bưu gửi) & danh sách kiện hàng → [2] Bấm nút Ký (chọn Self Sign).",
             "Trên màn hình KÝ TRỰC TIẾP (mục Đồng kiểm số lượng bưu gửi): [1] Bấm Xác nhận tại mục Required confirmation → [2] Bấm Ký tên để mở Biên bản giao nhận PDF.",
@@ -1134,7 +1134,7 @@ window.VLP_GUIDE_DATA = {
           id: "btp-fail-redeliver",
           group: "Phát không thành công",
           title: "Phát không thành công (Phát lại)",
-          system: "FMLM",
+          system: "Postman App",
           description: "Báo cáo ngoại lệ phát không thành công và chọn hướng xử lý Phát lại (trong chuyến phát tiếp theo hoặc ngày làm việc tiếp theo).",
           steps: [
             "Trong màn hình CHI TIẾT NHIỆM VỤ: Bấm nút ... ở góc dưới trái → [1] Chọn Thất bại.",
@@ -1156,8 +1156,8 @@ window.VLP_GUIDE_DATA = {
           id: "btp-fail-return",
           group: "Phát không thành công",
           title: "Phát không thành công (Chuyển hoàn)",
-          system: "FMLM",
-          description: "Trên App FMLM Bưu tá: mở nhiệm vụ giao hàng, bấm ... → Thất bại, chọn lý do (VD: TỪ CHỐI NHẬN HÀNG), chọn giải pháp Chuyển hoàn cho người gửi, nhập mô tả và bấm Gửi.",
+          system: "Postman App",
+          description: "Trên Postman App: mở nhiệm vụ giao hàng, bấm ... → Thất bại, chọn lý do (VD: TỪ CHỐI NHẬN HÀNG), chọn giải pháp Chuyển hoàn cho người gửi, nhập mô tả và bấm Gửi.",
           steps: [
             "Tab Công việc: [1] Chọn mục Giao hàng → Tìm đơn hàng (VD: CP630005060VN) → [2] Bấm Bắt đầu (chọn Có xác nhận).",
             "Trong màn hình CHI TIẾT NHIỆM VỤ: Bấm nút ... ở góc dưới trái → [1] Chọn Thất bại.",
@@ -1178,8 +1178,8 @@ window.VLP_GUIDE_DATA = {
           id: "btp-fail-redirect",
           group: "Phát không thành công",
           title: "Phát không thành công (Chuyển tiếp)",
-          system: "FMLM",
-          description: "Trên App FMLM Bưu tá: mở nhiệm vụ giao hàng, bấm ... → Thất bại, chọn lý do (KHÁCH HÀNG YÊU CẦU THAY ĐỔI ĐỊA CHỈ PHÁT), chọn giải pháp Chuyển tiếp sang địa chỉ mới, nhập mô tả địa chỉ/hướng chuyển tiếp mới và bấm Gửi.",
+          system: "Postman App",
+          description: "Trên Postman App: mở nhiệm vụ giao hàng, bấm ... → Thất bại, chọn lý do (KHÁCH HÀNG YÊU CẦU THAY ĐỔI ĐỊA CHỈ PHÁT), chọn giải pháp Chuyển tiếp sang địa chỉ mới, nhập mô tả địa chỉ/hướng chuyển tiếp mới và bấm Gửi.",
           steps: [
             "Tab Công việc: [1] Chọn mục Giao hàng → Tìm đơn hàng (VD: CP630005073VN) → [2] Bấm Bắt đầu (chọn Có xác nhận).",
             "Trong màn hình CHI TIẾT NHIỆM VỤ: Bấm nút ... ở góc dưới trái → [1] Chọn Thất bại.",
