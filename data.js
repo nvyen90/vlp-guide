@@ -198,7 +198,7 @@ const SHARED_TASKS = {
   },
   driverVcc3Tms: {
     id: "driver-vcc3-tms",
-    title: "Lái xe tác nghiệp toàn trình VCC3 trên App TMS",
+    title: "Đến điểm, rời điểm, xác nhận bàn giao",
     system: "TMS",
     description: "Toàn bộ quy trình lái xe VCC3 trên App TMS: Bắt đầu chuyến, bỏ qua điểm không ghé (nếu có), Điểm danh (Check-in) tại VHX, xác nhận bàn giao & chụp ảnh niêm phong, Xuất bến, đến BCVH Điểm danh, thực hiện Vào bến → Ký → Rời bến và Xuất bến.",
     steps: [
@@ -301,7 +301,7 @@ const SHARED_TASKS = {
   },
   driverVcc2Tms: {
     id: "driver-vcc2-tms",
-    title: "Lái xe tác nghiệp toàn trình VCC2 trên App TMS",
+    title: "Đến điểm, rời điểm, xác nhận bàn giao",
     system: "TMS",
     description: "Quy trình lái xe VCC2 trên App TMS: Bắt đầu chuyến (BCVH → KTC1), Điểm danh tại BCVH, xác nhận bàn giao & chụp ảnh niêm phong, Xuất bến, đến KTC1 Điểm danh, Vào bến → Ký → Rời bến và Xuất bến.",
     steps: [
@@ -646,7 +646,9 @@ window.VLP_GUIDE_DATA = {
       type: "edge",
       systems: ["TMS"],
       summary: "Vận chuyển cấp 3 chiều đi từ VHX về BCVH.",
-      tasks: []
+      tasks: [
+        SHARED_TASKS.driverVcc3Tms
+      ]
     },
 
     "bcvh-di": {
@@ -892,7 +894,7 @@ window.VLP_GUIDE_DATA = {
       tasks: [
         {
           id: "driver-vcc2-ktc1-bcvh",
-          title: "Lái xe VCC2 tác nghiệp trên App TMS (KTC1 Đắk Lắk → BCVH)",
+          title: "Đến điểm, rời điểm, xác nhận bàn giao",
           system: "TMS",
           description: "Quy trình lái xe VCC2 trên App TMS: Bắt đầu chuyến (KTC1 Đắk Lắk → các BCVH trên tuyến), Điểm danh, Xác nhận bàn giao & tải ảnh niêm phong, Xuất bến qua từng điểm dừng đến điểm đích.",
           steps: [
@@ -922,13 +924,39 @@ window.VLP_GUIDE_DATA = {
 
     "vcc3-out-2": {
       id: "vcc3-out-2",
-      label: "VCC3",
-      fullName: "Vận chuyển cấp 3 chiều phát (KTC1 Phú Yên → BCVH phát)",
+      label: "VCC2",
+      fullName: "Vận chuyển cấp 2 chiều phát (KTC1 Phú Yên → BCVH phát)",
       type: "edge",
       systems: ["TMS"],
-      summary: "Lái xe VCC3 nhận hàng từ KTC1 Phú Yên và vận chuyển bàn giao đến BCVH phát thuộc địa bàn Phú Yên.",
+      summary: "Lái xe VCC2 nhận hàng từ KTC1 Phú Yên và vận chuyển bàn giao đến các BCVH phát thuộc địa bàn Phú Yên.",
       tasks: [
-        SHARED_TASKS.driverVcc3Tms
+        {
+          id: "driver-vcc2-ktc1-py-bcvh",
+          title: "Đến điểm, rời điểm, xác nhận bàn giao",
+          system: "TMS",
+          description: "Quy trình lái xe VCC2 trên App TMS: Bắt đầu chuyến (KTC1 → các BCVH trên tuyến), Điểm danh, Xác nhận bàn giao & tải ảnh niêm phong, Xuất bến qua từng điểm dừng đến điểm đích.",
+          steps: [
+            "Mở App TMS Lái xe: [1] Kiểm tra thông tin chuyến → [2] Bấm nút Bắt đầu.",
+            "Tại điểm lấy hàng KTC1: [1] Bấm nút ĐIỂM DANH (Check-in).",
+            "Sau khi KTC1 chất xếp hàng lên xe xong: [1] Bấm nút Xác nhận bàn giao.",
+            "Trong cửa sổ Xác nhận bàn giao: [1] Bấm + Tải lên chụp/chọn Ảnh niêm phong * → [2] Bấm Xác nhận (sau đó bấm XUẤT BẾN rời KTC1).",
+            "Di chuyển đến điểm dừng trung gian trên tuyến: [1] Chọn điểm dừng tiếp theo.",
+            "Tại điểm dừng trung gian (sau khi Điểm danh & Xác nhận bàn giao / tải ảnh niêm phong): [1] Bấm XUẤT BẾN đi tiếp.",
+            "Đến BCVH điểm đích (Dỡ hàng): [1] Bấm nút ĐIỂM DANH (Check-in).",
+            "Sau khi bàn giao dỡ hàng xong tại BCVH đích: [1] Bấm nút XUẤT BẾN để hoàn tất toàn bộ chuyến xe."
+          ],
+          video: "videos/driver-vcc2-ktc1-bcvh.mp4",
+          images: [
+            { src: "images/driver-vcc2-ktc1-bcvh/01_bat_dau.png",            caption: "Mở App TMS Lái xe → Kiểm tra lộ trình KTC1 → BCVH → Bấm Bắt đầu" },
+            { src: "images/driver-vcc2-ktc1-bcvh/02_diem_danh_ktc1.png",     caption: "Tại điểm lấy hàng KTC1 → Bấm ĐIỂM DANH" },
+            { src: "images/driver-vcc2-ktc1-bcvh/03_xac_nhan_bg_ktc1.png",   caption: "Sau khi KTC1 chất xếp xong → Bấm Xác nhận bàn giao" },
+            { src: "images/driver-vcc2-ktc1-bcvh/04_anh_niem_phong.png",     caption: "Bấm + Tải lên ảnh niêm phong → Bấm Xác nhận (rồi XUẤT BẾN)" },
+            { src: "images/driver-vcc2-ktc1-bcvh/05_diem_dung_bcvh.png",     caption: "Chọn điểm dừng tiếp theo trên tuyến" },
+            { src: "images/driver-vcc2-ktc1-bcvh/06_xuat_ben_trung_gian.png",caption: "Hoàn tất giao nhận tại điểm dừng trung gian → Bấm XUẤT BẾN" },
+            { src: "images/driver-vcc2-ktc1-bcvh/07_diem_danh_dich.png",     caption: "Đến BCVH điểm đích → Bấm ĐIỂM DANH" },
+            { src: "images/driver-vcc2-ktc1-bcvh/08_xuat_ben_hoan_tat.png",  caption: "Sau khi dỡ hàng xong tại BCVH đích → Bấm XUẤT BẾN hoàn tất chuyến" }
+          ]
+        }
       ]
     },
 
