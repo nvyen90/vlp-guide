@@ -1,0 +1,1635 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sơ đồ tác nghiệp toàn trình BCCP trên VLP (Express)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #0b4ea2;
+      --primary-dark: #07346e;
+      --primary-soft: #eff6ff;
+      --accent: #f59e0b;
+      --accent-dark: #d97706;
+      --eoms: #2563eb;
+      --eoms-bg: #dbeafe;
+      --fmlm: #059669;
+      --fmlm-bg: #d1fae5;
+      --scs: #d97706;
+      --scs-bg: #fef3c7;
+      --tms: #7c3aed;
+      --tms-bg: #ede9fe;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .topbar {
+      background: linear-gradient(120deg, #062c5c 0%, #0b4ea2 58%, #1565c0 100%);
+      color: #fff;
+      padding: 15px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 4px 20px rgba(6, 44, 92, 0.24);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .logo-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      color: #062c5c;
+      font-weight: 900;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+      flex-shrink: 0;
+    }
+    .topbar-left h1 {
+      font-size: 18.5px;
+      font-weight: 700;
+      letter-spacing: 0.1px;
+    }
+    .topbar-left p {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.82);
+      margin-top: 2px;
+    }
+    .topbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+    .filter-btn {
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.09);
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .filter-btn:hover { background: rgba(255, 255, 255, 0.2); }
+    .filter-btn.active {
+      background: #ffffff;
+      color: var(--primary-dark);
+      border-color: #ffffff;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+    }
+    .stats-pill {
+      background: rgba(251, 191, 36, 0.18);
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      color: #fef3c7;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-left: 4px;
+    }
+
+    /* Main Workspace — Full-width diagram initially */
+    .workspace {
+      flex: 1;
+      display: block;
+      padding: 16px 20px 22px;
+      max-width: 1480px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-header {
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #f8fafc;
+    }
+    .card-header h2 {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Diagram Canvas */
+    .diagram-wrap {
+      flex: 1;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #f8fafc;
+      background-image:
+        radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 20px 20px;
+      min-height: 560px;
+    }
+    svg#flowSvg {
+      width: 100%;
+      height: auto;
+      max-height: calc(100vh - 175px);
+      user-select: none;
+    }
+
+    /* Zone swimlanes */
+    .zone-bg {
+      fill: rgba(255, 255, 255, 0.72);
+      stroke: #dbe4f0;
+      stroke-width: 1.2;
+      stroke-dasharray: 5 5;
+      rx: 14;
+      ry: 14;
+    }
+    .zone-header {
+      fill: #eef4fc;
+      rx: 8;
+      ry: 8;
+    }
+    .zone-title {
+      font-size: 10.5px;
+      font-weight: 800;
+      fill: #1e4b8f;
+      letter-spacing: 0.6px;
+      text-anchor: middle;
+    }
+
+    /* Interactive SVG Nodes */
+    .node-group {
+      cursor: pointer;
+      transition: opacity 0.22s ease, transform 0.2s ease;
+    }
+    .node-group.dimmed { opacity: 0.22; }
+    .node-card-bg {
+      fill: #ffffff;
+      stroke: #cbd5e1;
+      stroke-width: 1.8;
+      rx: 14;
+      ry: 14;
+      filter: url(#cardShadow);
+      transition: all 0.2s ease;
+    }
+    .node-group:hover .node-card-bg {
+      stroke: #0b4ea2;
+      stroke-width: 2.5;
+      fill: #fafdff;
+    }
+    .node-group.selected .node-card-bg {
+      stroke: #f59e0b;
+      stroke-width: 3.2;
+      fill: #fffdf5;
+      filter: url(#selectedGlow);
+    }
+    .node-accent-blue { fill: #0b4ea2; }
+    .node-accent-emerald { fill: #059669; }
+    .node-accent-amber { fill: #d97706; }
+
+    .node-icon-bg {
+      rx: 9;
+      ry: 9;
+    }
+    .node-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      fill: #0f172a;
+      pointer-events: none;
+    }
+    .node-desc {
+      font-size: 10.5px;
+      font-weight: 600;
+      fill: #64748b;
+      pointer-events: none;
+    }
+    .node-task-pill {
+      fill: #f1f5f9;
+      rx: 7;
+      ry: 7;
+    }
+    .node-group.selected .node-task-pill { fill: #fef3c7; }
+    .node-task-txt {
+      font-size: 9.8px;
+      font-weight: 700;
+      fill: #334155;
+      text-anchor: middle;
+      pointer-events: none;
+    }
+    .node-group.selected .node-task-txt { fill: #92400e; }
+
+    /* Interactive Arrows / Edges */
+    .edge-group {
+      cursor: pointer;
+      transition: opacity 0.22s ease;
+    }
+    .edge-group.dimmed { opacity: 0.2; }
+    .edge-path {
+      fill: none;
+      stroke: #6d28d9;
+      stroke-width: 3.4;
+      stroke-linecap: round;
+      transition: stroke 0.2s ease, stroke-width 0.2s ease;
+    }
+    .edge-flow {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.55);
+      stroke-width: 2;
+      stroke-dasharray: 5 11;
+      animation: flowMove 1.2s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes flowMove {
+      from { stroke-dashoffset: 32; }
+      to   { stroke-dashoffset: 0; }
+    }
+    .edge-group:hover .edge-path {
+      stroke: #5b21b6;
+      stroke-width: 4.2;
+    }
+    .edge-group.vcc3 .edge-path { stroke: #0d9488; }
+    .edge-group.vcc3:hover .edge-path { stroke: #0f766e; }
+    .edge-group.vcc3 .edge-pill { fill: #0d9488; }
+    .edge-group.vcc3:hover .edge-pill { fill: #0f766e; stroke: #99f6e4; }
+    .edge-group.selected .edge-path {
+      stroke: #d97706;
+      stroke-width: 4.4;
+    }
+    .edge-group.selected .edge-pill {
+      fill: #d97706;
+      stroke: #fef3c7;
+    }
+    .edge-pill {
+      fill: #6d28d9;
+      stroke: #ffffff;
+      stroke-width: 2.2;
+      rx: 15;
+      ry: 15;
+      filter: url(#pillShadow);
+      transition: all 0.18s ease;
+    }
+    .edge-group:hover .edge-pill {
+      fill: #4c1d95;
+      stroke: #fde68a;
+    }
+    .edge-group.selected .edge-pill {
+      fill: #d97706;
+      stroke: #fef3c7;
+    }
+    .edge-label {
+      font-size: 12px;
+      font-weight: 800;
+      fill: #ffffff;
+      text-anchor: middle;
+      dominant-baseline: central;
+      pointer-events: none;
+      letter-spacing: 0.3px;
+    }
+    .plain-arrow {
+      fill: none;
+      stroke: #94a3b8;
+      stroke-width: 1.9;
+      stroke-dasharray: 4 3;
+    }
+    .branch-tag {
+      font-size: 10px;
+      font-weight: 700;
+      fill: #64748b;
+    }
+
+    /* Right Panel (Level 2) */
+    .panel-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      flex: 1;
+      max-height: 670px;
+    }
+    .stage-meta {
+      background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 13px 15px;
+      margin-bottom: 14px;
+    }
+    .stage-meta-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .stage-meta h3 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+    .stage-meta p {
+      font-size: 12.6px;
+      color: #334155;
+      margin-top: 6px;
+    }
+    .sys-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+    .sys-tag {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.2px;
+    }
+    .sys-EOMS { background: var(--eoms-bg); color: var(--eoms); }
+    .sys-FMLM { background: var(--fmlm-bg); color: var(--fmlm); }
+    .sys-SCS  { background: var(--scs-bg);  color: var(--scs); }
+    .sys-TMS  { background: var(--tms-bg);  color: var(--tms); }
+
+    .task-list { display: flex; flex-direction: column; gap: 10px; }
+    .task-group { margin-bottom: 10px; }
+    .task-group:last-child { margin-bottom: 0; }
+    .task-group-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--primary);
+      background: #eff6ff;
+      border: 1px solid #dbeafe;
+      border-left: 3.5px solid var(--primary);
+      padding: 9px 12px;
+      border-radius: 8px;
+      margin-bottom: 9px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+      transition: background 0.15s;
+    }
+    .task-group-title:hover { background: #dbeafe; }
+    .task-group-chevron {
+      font-size: 12px;
+      transition: transform 0.18s ease;
+    }
+    .task-group.collapsed .task-group-title { margin-bottom: 0; }
+    .task-group.collapsed .task-list { display: none; }
+    .task-group:not(.collapsed) .task-group-chevron { transform: rotate(90deg); }
+    .task-group-count {
+      font-size: 11px;
+      font-weight: 700;
+      color: #475569;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      padding: 1px 8px;
+      border-radius: 999px;
+      margin-left: 8px;
+      text-transform: none;
+    }
+    .task-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .task-card:hover {
+      border-color: var(--primary);
+      background: #f8fbff;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(11, 78, 162, 0.1);
+    }
+    .task-card.no-guide {
+      opacity: 0.48;
+      background: #f8fafc;
+      border-style: dashed;
+      cursor: default;
+    }
+    .task-card.no-guide:hover {
+      border-color: var(--border);
+      background: #f8fafc;
+      transform: none;
+      box-shadow: none;
+    }
+    .task-card.no-guide .task-title,
+    .task-card.no-guide .task-desc {
+      text-decoration: line-through;
+      color: #64748b;
+    }
+    .task-card.no-guide .open-link {
+      color: #94a3b8;
+      font-weight: 600;
+    }
+    .task-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .task-info { flex: 1; }
+    .task-title {
+      font-size: 13.6px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .task-desc {
+      font-size: 12.2px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .task-foot {
+      margin-top: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .img-count {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .img-count.has-img { background: #dcfce7; color: #166534; }
+    .img-count.no-img  { background: #f1f5f9; color: #64748b; }
+    .open-link {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .task-card.compact-task {
+      padding: 10px 14px;
+      align-items: center;
+      gap: 10px;
+    }
+    .task-card.compact-task .task-info {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .task-card.compact-task .task-title {
+      flex: 1;
+      font-size: 13.5px;
+      line-height: 1.35;
+    }
+    .task-card.compact-task .task-foot {
+      margin-top: 0;
+      flex-shrink: 0;
+      gap: 10px;
+    }
+    .task-card.compact-task .task-num {
+      margin-top: 0;
+    }
+    .task-group-box {
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 8px;
+      margin-bottom: 10px;
+    }
+    .task-group-box:last-child {
+      margin-bottom: 0;
+    }
+    .task-group-box .task-card {
+      background: #ffffff;
+    }
+
+    /* Level 3 Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+    body.modal-open .edge-flow {
+      animation-play-state: paused;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 1320px;
+      width: 96vw;
+      height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.36);
+      transition: width 0.18s ease, height 0.18s ease, max-width 0.18s ease, border-radius 0.18s ease;
+    }
+    .modal-backdrop.is-fullscreen {
+      padding: 0;
+    }
+    .modal-backdrop.is-fullscreen .modal {
+      max-width: 100vw;
+      width: 100vw;
+      height: 100vh;
+      border-radius: 0;
+    }
+    .modal-backdrop.is-fullscreen .steps-box {
+      max-height: calc(100vh - 96px);
+    }
+    .modal-backdrop.is-fullscreen .gallery-stage img {
+      max-height: calc(100vh - 210px);
+    }
+    .modal-backdrop.is-fullscreen .video-stage video {
+      max-height: calc(100vh - 165px);
+    }
+    .modal-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .modal-action-btn {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.15s;
+    }
+    .modal-action-btn:hover { background: #e2e8f0; }
+    .modal-head {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #f8fafc;
+      flex-shrink: 0;
+    }
+    .modal-head h3 { font-size: 16.5px; font-weight: 800; color: var(--text); }
+    .modal-close {
+      border: none;
+      background: #e2e8f0;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      font-size: 20px;
+      cursor: pointer;
+      color: var(--text);
+      transition: background 0.15s;
+    }
+    .modal-close:hover { background: #cbd5e1; }
+    .modal-body {
+      padding: 12px 16px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .step-pills {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+    .step-pill-btn {
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #cbd5e1;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 7px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .step-pill-btn:hover { background: #334155; color: #fff; }
+    .step-pill-btn.active {
+      background: #2563eb;
+      border-color: #60a5fa;
+      color: #fff;
+    }
+    .fallback-steps {
+      background: #1e293b;
+      color: #e2e8f0;
+      border-radius: 10px;
+      padding: 18px 24px;
+      max-width: 780px;
+      width: 100%;
+      text-align: left;
+    }
+    .fallback-steps h4 {
+      color: #fbbf24;
+      font-size: 13px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    .fallback-steps ol {
+      padding-left: 20px;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .steps-box h4 {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .steps-box ol {
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--text);
+    }
+    .steps-box li {
+      margin-bottom: 8px;
+      padding: 4px 6px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .steps-box li:hover { background: #e2e8f0; }
+    .steps-box li.active-step {
+      background: #dbeafe;
+      color: #0b4ea2;
+      font-weight: 700;
+    }
+
+    .gallery-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0f172a;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+    .gallery-stage {
+      min-height: 440px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      background: #020617;
+      overflow: hidden;
+      position: relative;
+      user-select: none;
+    }
+    .gallery-stage img {
+      max-width: 100%;
+      width: auto;
+      height: auto;
+      max-height: calc(90vh - 200px);
+      object-fit: contain;
+      image-rendering: -webkit-optimize-contrast;
+      border-radius: 6px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      cursor: zoom-in;
+      transform-origin: center center;
+      transition: transform 0.08s ease-out;
+      will-change: transform;
+    }
+    .gallery-stage.zoomed img {
+      cursor: grab;
+    }
+    .gallery-stage.dragging img {
+      cursor: grabbing;
+      transition: none;
+    }
+    .zoom-hint {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(15, 23, 42, 0.8);
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      z-index: 5;
+    }
+    .zoom-mini-btn {
+      border: 1px solid #475569;
+      background: #1e293b;
+      color: #fff;
+      border-radius: 5px;
+      padding: 1px 7px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .zoom-mini-btn:hover { background: #334155; }
+    .gallery-empty {
+      color: #94a3b8;
+      text-align: center;
+      padding: 54px 20px;
+      font-size: 13.5px;
+    }
+    .gallery-empty strong { color: #f8fafc; display: block; margin-bottom: 6px; font-size: 15px; }
+    .gallery-caption {
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 11px 16px;
+      font-size: 13.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      line-height: 1.6;
+    }
+    .inline-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      background: #ef4444;
+      color: #ffffff;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      font-size: 12px;
+      font-weight: 800;
+      margin: 0 4px 0 6px;
+      vertical-align: 1px;
+      line-height: 1;
+    }
+    .gallery-nav { display: flex; gap: 8px; }
+    .nav-btn {
+      border: 1px solid #475569;
+      background: #334155;
+      color: #fff;
+      padding: 5px 12px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .nav-btn:hover:not(:disabled) { background: #475569; }
+    .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .thumbs {
+      display: flex;
+      gap: 8px;
+      padding: 10px 14px;
+      background: #0f172a;
+      border-top: 1px solid #334155;
+      overflow-x: auto;
+    }
+    .thumb {
+      width: 76px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 2px solid transparent;
+      opacity: 0.6;
+      cursor: pointer;
+    }
+    .thumb.active { border-color: var(--accent); opacity: 1; }
+    .media-tabs {
+      display: flex;
+      gap: 8px;
+      padding: 10px 14px;
+      background: #1e293b;
+      border-bottom: 1px solid #334155;
+    }
+    .media-tab {
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .media-tab:hover { background: #334155; color: #fff; }
+    .media-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #0f172a;
+    }
+    .video-stage {
+      padding: 12px;
+      display: none;
+      justify-content: center;
+      background: #020617;
+    }
+    .video-stage.active { display: flex; }
+    .video-stage video {
+      width: 100%;
+      max-height: calc(90vh - 190px);
+      border-radius: 8px;
+      outline: none;
+      background: #000;
+      transform: translateZ(0);
+    }
+    .stage-modal {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 720px;
+      width: 94vw;
+      max-height: 86vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.36);
+    }
+    .stage-modal-body {
+      padding: 16px 20px;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .back-btn {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--primary);
+      transition: all 0.15s;
+    }
+    .back-btn:hover { background: #eff6ff; border-color: var(--primary); }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="logo-mark">VLP</div>
+      <div>
+        <h1 id="pageTitle">Sơ đồ tác nghiệp toàn trình BCCP trên VLP (Express)</h1>
+        <p id="pageSubtitle">Bấm vào từng công đoạn để xem hướng dẫn</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Full-width Professional SVG Flow Diagram -->
+    <section class="card">
+      <div class="diagram-wrap">
+        <svg id="flowSvg" viewBox="0 0 1180 636" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="cardShadow" x="-10%" y="-10%" width="125%" height="130%">
+              <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.08" />
+            </filter>
+            <filter id="pillShadow" x="-18%" y="-18%" width="136%" height="145%">
+              <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#4c1d95" flood-opacity="0.28" />
+            </filter>
+            <filter id="selectedGlow" x="-15%" y="-15%" width="135%" height="140%">
+              <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#f59e0b" flood-opacity="0.35" />
+            </filter>
+
+            <marker id="arrViolet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#6d28d9" />
+            </marker>
+            <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0d9488" />
+            </marker>
+            <marker id="arrLight" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#94a3b8" />
+            </marker>
+            <marker id="arrSky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.8" markerHeight="5.8" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0284c7" />
+            </marker>
+          </defs>
+
+          <!-- Branch divider for delivery zone -->
+          <line x1="720" y1="296" x2="1166" y2="296" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6 6" />
+          <text class="branch-tag" x="802" y="244" text-anchor="middle">NHÁNH 1: NỘI TỈNH CŨ</text>
+          <text class="branch-tag" x="802" y="522" text-anchor="middle">NHÁNH 2: NỘI TỈNH SÁP NHẬP</text>
+
+          <!-- ===== BOLD VCC2 / VCC3 TRANSPORT CORRIDORS ===== -->
+
+          <!-- 1) VHX -> BCVH (Đi) via VCC3 (wide corridor) -->
+          <g class="edge-group vcc3" data-node="vcc3-in">
+            <path class="edge-path" d="M 178 184 C 236 184, 240 256, 294 256" marker-end="url(#arrTeal)" />
+            <path class="edge-flow" d="M 178 184 C 236 184, 240 256, 294 256" />
+            <rect class="edge-pill" x="192" y="218" width="84" height="30" />
+            <text class="edge-label" x="234" y="233">🚚 VCC3</text>
+          </g>
+
+          <!-- 1b) GDTT -> BCVH (Đi) (direct down arrow — Đóng chung sàn) -->
+          <path class="plain-arrow" d="M 379 134 L 379 212" marker-end="url(#arrLight)" />
+          <rect x="276" y="162" width="94" height="22" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2" />
+          <text x="323" y="176" font-size="9.5" font-weight="800" fill="#475569" text-anchor="middle">Đóng chung sàn</text>
+
+          <!-- 2) Bưu tá thu gom -> BCVH (Đi) (Gom hàng về) -->
+          <path class="plain-arrow" d="M 236 376 C 266 376, 264 302, 292 302" marker-end="url(#arrLight)" />
+          <rect x="172" y="308" width="78" height="22" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2" />
+          <text x="211" y="322" font-size="9.5" font-weight="800" fill="#475569" text-anchor="middle">Gom hàng về</text>
+
+          <!-- 2b) Customer Portal / API -> Bưu tá thu gom (tự động) -->
+          <path d="M 146 508 L 146 462" fill="none" stroke="#0284c7" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrSky)" />
+          <text x="154" y="489" font-size="9.8" font-weight="700" fill="#0284c7">Tự động</text>
+
+          <!-- 2c) KHL / KHVL -> BCVH (Đi) (Yêu cầu thu gom) -->
+          <path d="M 254 558 C 362 558, 412 470, 412 342" fill="none" stroke="#0284c7" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrSky)" />
+          <rect x="336" y="504" width="114" height="22" rx="7" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="1.2" />
+          <text x="393" y="518" font-size="9.5" font-weight="800" fill="#0369a1" text-anchor="middle">Yêu cầu thu gom</text>
+
+          <!-- 2d) BCVH (Đi) -> Bưu tá thu gom (Điều tin thu gom) -->
+          <path d="M 332 338 C 332 426, 286 432, 240 426" fill="none" stroke="#0284c7" stroke-width="2.2" marker-end="url(#arrSky)" />
+          <rect x="244" y="438" width="112" height="22" rx="7" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="1.2" />
+          <text x="300" y="452" font-size="9.5" font-weight="800" fill="#0369a1" text-anchor="middle">Điều tin thu gom</text>
+
+          <!-- 3) GDTT & BCVH (Đi) -> KTC1 Đắk Lắk via VCC2 (merged onto VCC2 corridor) -->
+          <g class="edge-group" data-node="vcc2-di">
+            <path class="edge-path" d="M 460 80 C 514 80, 514 146, 572 146" marker-end="url(#arrViolet)" />
+            <path class="edge-flow" d="M 460 80 C 514 80, 514 146, 572 146" />
+            <path class="edge-path" d="M 460 276 C 516 276, 514 176, 572 176" marker-end="url(#arrViolet)" />
+            <path class="edge-flow" d="M 460 276 C 516 276, 514 176, 572 176" />
+            <rect class="edge-pill" x="472" y="148" width="86" height="30" />
+            <text class="edge-label" x="515" y="163">🚛 VCC2</text>
+          </g>
+
+          <!-- 4) KTC1 Đắk Lắk (top-right corner) -> BCVH Phát 1 (top-left corner) via VCC2 (gentle arch) -->
+          <g class="edge-group" data-node="vcc3-out-1">
+            <path class="edge-path" d="M 730 108 Q 802 64, 874 106" marker-end="url(#arrViolet)" />
+            <path class="edge-flow" d="M 730 108 Q 802 64, 874 106" />
+            <rect class="edge-pill" x="760" y="102" width="84" height="30" />
+            <text class="edge-label" x="802" y="117">🚛 VCC2</text>
+          </g>
+
+          <!-- 5) KTC1 Đắk Lắk -> KTC1 Phú Yên via VCC2 (wide 166px vertical corridor) -->
+          <g class="edge-group" data-node="vcc2-ktc">
+            <path class="edge-path" d="M 659 216 L 659 380" marker-end="url(#arrViolet)" />
+            <path class="edge-flow" d="M 659 216 L 659 380" />
+            <rect class="edge-pill" x="615" y="282" width="88" height="30" />
+            <text class="edge-label" x="659" y="297">🚛 VCC2</text>
+          </g>
+
+          <!-- 6) KTC1 Phú Yên (top-right corner) -> BCVH Phát 2 (top-left corner) via VCC3 (gentle arch) -->
+          <g class="edge-group vcc3" data-node="vcc3-out-2">
+            <path class="edge-path" d="M 730 384 Q 802 340, 874 382" marker-end="url(#arrTeal)" />
+            <path class="edge-flow" d="M 730 384 Q 802 340, 874 382" />
+            <rect class="edge-pill" x="760" y="378" width="84" height="30" />
+            <text class="edge-label" x="802" y="393">🚚 VCC3</text>
+          </g>
+
+          <!-- 7) BCVH Phát 1 (bottom-right corner) -> Bưu tá phát (bottom-left corner, gentle curve) -->
+          <path class="plain-arrow" d="M 984 218 Q 1015 244, 1046 218" marker-end="url(#arrLight)" />
+
+          <!-- 8) BCVH Phát 2 (bottom-right corner) -> Bưu tá phát (bottom-left corner, gentle curve) -->
+          <path class="plain-arrow" d="M 984 494 Q 1015 520, 1046 494" marker-end="url(#arrLight)" />
+
+          <!-- ===== PROFESSIONAL NODE CARDS ===== -->
+
+          <!-- NODE: VHX -->
+          <g class="node-group" data-node="vhx" transform="translate(24, 130)">
+            <rect class="node-card-bg" width="154" height="106" />
+            <rect class="node-accent-blue" x="0" y="0" width="154" height="6" rx="3" />
+            <rect class="node-icon-bg" x="12" y="20" width="32" height="32" fill="#dbeafe" />
+            <text x="28" y="42" text-anchor="middle" font-size="16">🏢</text>
+            <text class="node-title" x="52" y="41">VHX</text>
+            <text class="node-desc" x="12" y="78" fill="#2563eb">EOMS · SCS</text>
+          </g>
+
+          <!-- NODE: GDTT (placed above BCVH with 2 routes: down to BCVH & right to KTC1 via VCC2) -->
+          <g class="node-group" data-node="gdtt" transform="translate(298, 28)">
+            <rect class="node-card-bg" width="162" height="106" />
+            <rect class="node-accent-blue" x="0" y="0" width="162" height="6" rx="3" />
+            <rect class="node-icon-bg" x="12" y="20" width="32" height="32" fill="#dbeafe" />
+            <text x="28" y="42" text-anchor="middle" font-size="16">🏛️</text>
+            <text class="node-title" x="52" y="41">GDTT</text>
+            <text class="node-desc" x="12" y="78" fill="#2563eb">EOMS · SCS</text>
+          </g>
+
+          <!-- NODE: Bưu tá thu gom (tucked closer, multi-stacked cards) -->
+          <g class="node-group" data-node="bt-thugom" transform="translate(68, 336)">
+            <rect x="14" y="14" width="154" height="104" rx="14" fill="#d1fae5" stroke="#6ee7b7" stroke-width="1.4" />
+            <rect x="7" y="7" width="154" height="104" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="1.5" />
+            <rect class="node-card-bg" width="154" height="104" />
+            <rect class="node-accent-emerald" x="0" y="0" width="154" height="6" rx="3" />
+            <rect class="node-icon-bg" x="12" y="20" width="30" height="30" fill="#d1fae5" />
+            <text x="27" y="41" text-anchor="middle" font-size="15">🛵</text>
+            <text class="node-title" x="48" y="40" style="font-size:12.5px">Bưu tá thu gom</text>
+            <text class="node-desc" x="12" y="76" fill="#059669">FMLM App</text>
+          </g>
+
+          <!-- NODE: KHL / KHVL (Customer Portal / API) -->
+          <g class="node-group" data-node="customer-portal" transform="translate(68, 508)">
+            <rect class="node-card-bg" width="186" height="104" />
+            <rect fill="#0284c7" x="0" y="0" width="186" height="6" rx="3" />
+            <rect class="node-icon-bg" x="12" y="18" width="30" height="30" fill="#e0f2fe" />
+            <text x="27" y="39" text-anchor="middle" font-size="15">🌐</text>
+            <text class="node-title" x="48" y="32" style="font-size:12.5px">KHL / KHVL</text>
+            <text class="node-desc" x="48" y="47">KH cần thu gom</text>
+            <text class="node-desc" x="12" y="76" fill="#0284c7">Customer Portal / API</text>
+          </g>
+
+          <!-- NODE: BCVH -->
+          <g class="node-group" data-node="bcvh-di" transform="translate(298, 218)">
+            <rect class="node-card-bg" width="162" height="118" />
+            <rect class="node-accent-blue" x="0" y="0" width="162" height="7" rx="3" />
+            <rect class="node-icon-bg" x="12" y="24" width="34" height="34" fill="#dbeafe" />
+            <text x="29" y="47" text-anchor="middle" font-size="17">📮</text>
+            <text class="node-title" x="54" y="46">BCVH</text>
+            <text class="node-desc" x="12" y="88" fill="#0b4ea2">FMLM · EOMS · SCS</text>
+          </g>
+
+          <!-- NODE: KTC1 Đắk Lắk -->
+          <g class="node-group" data-node="ktc1-1" transform="translate(576, 108)">
+            <rect class="node-card-bg" width="166" height="108" />
+            <rect class="node-accent-amber" x="0" y="0" width="166" height="6" rx="3" />
+            <rect class="node-icon-bg" x="12" y="18" width="32" height="32" fill="#fef3c7" />
+            <text x="28" y="40" text-anchor="middle" font-size="16">🏭</text>
+            <text class="node-title" x="50" y="32" style="font-size:12.5px">KTC1 Đắk Lắk</text>
+            <text class="node-desc" x="50" y="47">Khai thác tỉnh</text>
+            <text class="node-desc" x="12" y="80" fill="#d97706">SCS · TMS</text>
+          </g>
+
+          <!-- NODE: KTC1 Phú Yên -->
+          <g class="node-group" data-node="ktc1-2" transform="translate(576, 384)">
+            <rect class="node-card-bg" width="166" height="108" />
+            <rect class="node-accent-amber" x="0" y="0" width="166" height="6" rx="3" />
+            <rect class="node-icon-bg" x="12" y="18" width="32" height="32" fill="#fef3c7" />
+            <text x="28" y="40" text-anchor="middle" font-size="16">🏭</text>
+            <text class="node-title" x="50" y="32" style="font-size:12.5px">KTC1 Phú Yên</text>
+            <text class="node-desc" x="50" y="47">Khai thác tỉnh</text>
+            <text class="node-desc" x="12" y="80" fill="#d97706">SCS · TMS</text>
+          </g>
+
+          <!-- NODE: BCVH Phát 1 (Top Branch) -->
+          <g class="node-group" data-node="bcvh-phat-1" transform="translate(862, 108)">
+            <rect class="node-card-bg" width="136" height="108" />
+            <rect class="node-accent-blue" x="0" y="0" width="136" height="6" rx="3" />
+            <rect class="node-icon-bg" x="10" y="22" width="28" height="28" fill="#dbeafe" />
+            <text x="24" y="42" text-anchor="middle" font-size="14">📦</text>
+            <text class="node-title" x="44" y="41" style="font-size:12.5px">BCVH Phát</text>
+            <text class="node-desc" x="10" y="80" fill="#d97706">SCS · FMLM</text>
+          </g>
+
+          <!-- NODE: Bưu tá phát (Top Branch - compact, multi-stacked) -->
+          <g class="node-group" data-node="bt-phat" transform="translate(1032, 108)">
+            <rect x="12" y="12" width="128" height="102" rx="14" fill="#d1fae5" stroke="#6ee7b7" stroke-width="1.4" />
+            <rect x="6" y="6" width="128" height="102" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="1.5" />
+            <rect class="node-card-bg" width="128" height="102" />
+            <rect class="node-accent-emerald" x="0" y="0" width="128" height="6" rx="3" />
+            <rect class="node-icon-bg" x="10" y="20" width="26" height="26" fill="#d1fae5" />
+            <text x="23" y="39" text-anchor="middle" font-size="14">🛵</text>
+            <text class="node-title" x="42" y="38" style="font-size:12px">Bưu tá phát</text>
+            <text class="node-desc" x="10" y="76" fill="#059669">FMLM App</text>
+          </g>
+
+          <!-- NODE: BCVH Phát 2 (Bottom Branch) -->
+          <g class="node-group" data-node="bcvh-phat-2" transform="translate(862, 384)">
+            <rect class="node-card-bg" width="136" height="108" />
+            <rect class="node-accent-blue" x="0" y="0" width="136" height="6" rx="3" />
+            <rect class="node-icon-bg" x="10" y="22" width="28" height="28" fill="#dbeafe" />
+            <text x="24" y="42" text-anchor="middle" font-size="14">📦</text>
+            <text class="node-title" x="44" y="41" style="font-size:12.5px">BCVH Phát</text>
+            <text class="node-desc" x="10" y="80" fill="#d97706">SCS · FMLM</text>
+          </g>
+
+          <!-- NODE: Bưu tá phát (Bottom Branch - compact, multi-stacked) -->
+          <g class="node-group" data-node="bt-phat" transform="translate(1032, 384)">
+            <rect x="12" y="12" width="128" height="102" rx="14" fill="#d1fae5" stroke="#6ee7b7" stroke-width="1.4" />
+            <rect x="6" y="6" width="128" height="102" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="1.5" />
+            <rect class="node-card-bg" width="128" height="102" />
+            <rect class="node-accent-emerald" x="0" y="0" width="128" height="6" rx="3" />
+            <rect class="node-icon-bg" x="10" y="20" width="26" height="26" fill="#d1fae5" />
+            <text x="23" y="39" text-anchor="middle" font-size="14">🛵</text>
+            <text class="node-title" x="42" y="38" style="font-size:12px">Bưu tá phát</text>
+            <text class="node-desc" x="10" y="76" fill="#059669">FMLM App</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+  </main>
+
+  <!-- Level 2 Popup: Tasks in Selected Stage -->
+  <div class="modal-backdrop" id="stageModal">
+    <div class="stage-modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3 id="panelHeading">Công việc tại công đoạn</h3>
+        <button class="modal-close" id="stageCloseBtn" title="Đóng (ESC)">×</button>
+      </div>
+      <div class="stage-modal-body" id="panelBody"></div>
+    </div>
+  </div>
+
+  <!-- Level 3 Modal: Task Steps & Screenshots -->
+  <div class="modal-backdrop" id="taskModal">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <div>
+          <div class="sys-tags" id="modalTags" style="margin-bottom:5px"></div>
+          <h3 id="modalTitle">Chi tiết công việc</h3>
+        </div>
+        <div class="modal-head-actions">
+          <button class="back-btn" id="modalBackBtn" title="Quay lại danh sách công việc">← Danh sách công việc</button>
+          <button class="modal-action-btn" id="modalFullBtn" title="Phóng to toàn màn hình">⛶ Phóng to</button>
+          <button class="modal-close" id="modalCloseBtn" title="Đóng (ESC)">×</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="gallery-box">
+          <div class="media-tabs" id="mediaTabs">
+            <button class="media-tab active" id="tabImgBtn">📷 Hình ảnh</button>
+            <button class="media-tab" id="tabVidBtn" style="display:none">🎬 Video hướng dẫn</button>
+            <div class="step-pills" id="stepPills"></div>
+          </div>
+          <div class="gallery-stage" id="galleryStage"></div>
+          <div class="gallery-caption" id="galleryCaption" style="display:none">
+            <span id="captionText"></span>
+            <div class="gallery-nav">
+              <button class="nav-btn" id="prevImgBtn">← Bước trước</button>
+              <button class="nav-btn" id="nextImgBtn">Bước tiếp →</button>
+            </div>
+          </div>
+          <div class="video-stage" id="videoStage"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script>
+    (function () {
+      const data = window.VLP_GUIDE_DATA;
+      if (!data) return;
+
+      document.getElementById("pageTitle").textContent = data.title;
+      document.getElementById("pageSubtitle").textContent = data.subtitle;
+
+      let activeNodeId = null;
+      let activeSys = "ALL";
+      let currentNode = null;
+      let currentTask = null;
+      let currentImgIdx = 0;
+      let zoomScale = 1;
+      let panX = 0;
+      let panY = 0;
+      let isDragging = false;
+      let dragStartX = 0;
+      let dragStartY = 0;
+
+      function applyZoom() {
+        const stage = document.getElementById("galleryStage");
+        const img = stage.querySelector("img");
+        const pct = document.getElementById("zoomPctLabel");
+        if (!img) return;
+        if (zoomScale <= 1) {
+          zoomScale = 1;
+          panX = 0;
+          panY = 0;
+          stage.classList.remove("zoomed");
+        } else {
+          stage.classList.add("zoomed");
+        }
+        img.style.transform = `translate(${panX}px, ${panY}px) scale(${zoomScale})`;
+        if (pct) pct.textContent = `${Math.round(zoomScale * 100)}%`;
+      }
+
+      function resetZoom() {
+        zoomScale = 1;
+        panX = 0;
+        panY = 0;
+        applyZoom();
+      }
+
+      // Update live task counts on SVG nodes
+      function updateStats() {
+        Object.values(data.nodes).forEach(n => {
+          document.querySelectorAll(`[data-count-for="${n.id}"]`).forEach(el => {
+            el.textContent = `${n.tasks.length} công việc`;
+          });
+        });
+      }
+
+      function syncDiagram() {
+        document.querySelectorAll("[data-node]").forEach(el => {
+          const nid = el.getAttribute("data-node");
+          const node = data.nodes[nid];
+          el.classList.toggle("selected", nid === activeNodeId);
+          if (activeSys === "ALL" || (node && node.systems.includes(activeSys))) {
+            el.classList.remove("dimmed");
+          } else {
+            el.classList.add("dimmed");
+          }
+        });
+      }
+
+      function renderPanel(nodeId) {
+        const node = data.nodes[nodeId];
+        const body = document.getElementById("panelBody");
+        const heading = document.getElementById("panelHeading");
+        if (!node) return;
+
+        heading.textContent = `Công việc tại: ${node.label}`;
+        const tasks = activeSys === "ALL"
+          ? node.tasks
+          : node.tasks.filter(t => t.system === activeSys);
+
+        const sysBadges = node.systems
+          .map(s => `<span class="sys-tag sys-${s}">${s}</span>`)
+          .join("");
+
+        const isFlatCompact = true;
+
+        function renderTaskCard(t) {
+          const hasGuide = Boolean((t.images && t.images.length > 0) || t.video);
+          if (isFlatCompact) {
+            return `
+              <div class="task-card compact-task${hasGuide ? "" : " no-guide"}" data-task-id="${t.id}" data-has-guide="${hasGuide ? "1" : "0"}">
+                <div class="task-info">
+                  <div class="task-title">${t.title}</div>
+                  <div class="task-foot">
+                    <span class="sys-tag sys-${t.system}">${t.system}</span>
+                    <span class="open-link">${hasGuide ? "Xem →" : "Chưa có hướng dẫn"}</span>
+                  </div>
+                </div>
+              </div>`;
+          }
+          return `
+            <div class="task-card${hasGuide ? "" : " no-guide"}" data-task-id="${t.id}" data-has-guide="${hasGuide ? "1" : "0"}">
+              <div class="task-info">
+                <div class="task-title">${t.title}</div>
+                <div class="task-desc">${t.description}</div>
+                <div class="task-foot">
+                  <span class="sys-tag sys-${t.system}">${t.system}</span>
+                  <span class="open-link">${hasGuide ? "Xem hướng dẫn →" : "Chưa có hướng dẫn"}</span>
+                </div>
+              </div>
+            </div>`;
+        }
+
+        let tasksHtml = "";
+        if (tasks.length === 0) {
+          tasksHtml = `<div style="text-align:center;padding:42px 16px;color:#64748b">Chưa có công việc ở công đoạn này.</div>`;
+        } else if (nodeId === "bcvh-di" && tasks.some(t => t.group)) {
+          const groupOrder = [];
+          const groupMap = {};
+          tasks.forEach(t => {
+            const gName = t.group || "Công việc khác";
+            if (!groupMap[gName]) {
+              groupMap[gName] = [];
+              groupOrder.push(gName);
+            }
+            groupMap[gName].push(t);
+          });
+          tasksHtml = groupOrder.map(gName => `
+            <div class="task-group-box">
+              <div class="task-list">${groupMap[gName].map((t, i) => renderTaskCard(t, i)).join("")}</div>
+            </div>
+          `).join("");
+        } else {
+          const hasGroups = !isFlatCompact && tasks.some(t => t.group);
+          if (hasGroups) {
+            const groupOrder = [];
+            const groupMap = {};
+            tasks.forEach(t => {
+              const gName = t.group || "Công việc khác";
+              if (!groupMap[gName]) {
+                groupMap[gName] = [];
+                groupOrder.push(gName);
+              }
+              groupMap[gName].push(t);
+            });
+            tasksHtml = groupOrder.map(gName => `
+              <div class="task-group collapsed">
+                <div class="task-group-title">
+                  <span>${gName} <span class="task-group-count">${groupMap[gName].length}</span></span>
+                  <span class="task-group-chevron">▶</span>
+                </div>
+                <div class="task-list">${groupMap[gName].map(renderTaskCard).join("")}</div>
+              </div>
+            `).join("");
+          } else {
+            tasksHtml = `<div class="task-list">${tasks.map((t, i) => renderTaskCard(t, i)).join("")}</div>`;
+          }
+        }
+
+        body.innerHTML = `
+          ${isFlatCompact ? "" : `
+          <div class="stage-meta">
+            <div class="stage-meta-top">
+              <h3>${node.fullName}</h3>
+              <div class="sys-tags">${sysBadges}</div>
+            </div>
+            <p>${node.summary}</p>
+          </div>`}
+          ${tasksHtml}
+        `;
+
+        body.querySelectorAll(".task-group-title").forEach(titleEl => {
+          titleEl.addEventListener("click", () => {
+            titleEl.parentElement.classList.toggle("collapsed");
+          });
+        });
+
+        body.querySelectorAll(".task-card").forEach(card => {
+          if (card.getAttribute("data-has-guide") !== "1") return;
+          card.addEventListener("click", () => {
+            const tid = card.getAttribute("data-task-id");
+            const task = node.tasks.find(x => x.id === tid);
+            if (task) openTaskModal(node, task);
+          });
+        });
+      }
+
+      function syncBodyModalState() {
+        const anyOpen = document.getElementById("stageModal").classList.contains("open") ||
+                        document.getElementById("taskModal").classList.contains("open");
+        document.body.classList.toggle("modal-open", anyOpen);
+      }
+
+      function openStageModal(nodeId) {
+        activeNodeId = nodeId;
+        currentNode = data.nodes[nodeId];
+        syncDiagram();
+        renderPanel(nodeId);
+        document.getElementById("stageModal").classList.add("open");
+        syncBodyModalState();
+      }
+
+      function closeStageModal() {
+        document.getElementById("stageModal").classList.remove("open");
+        syncBodyModalState();
+      }
+
+      function openTaskModal(node, task) {
+        currentNode = node;
+        currentTask = task;
+        currentImgIdx = 0;
+        closeStageModal();
+
+        document.getElementById("modalTags").innerHTML =
+          `<span class="sys-tag sys-${task.system}">${task.system}</span>` +
+          `<span class="sys-tag" style="background:#e2e8f0;color:#334155">${node.label}</span>`;
+        document.getElementById("modalTitle").textContent = task.title;
+
+        const hasVid = Boolean(task.video);
+        const tabVidBtn = document.getElementById("tabVidBtn");
+        const videoStage = document.getElementById("videoStage");
+        tabVidBtn.style.display = hasVid ? "inline-block" : "none";
+        videoStage.innerHTML = hasVid
+          ? `<video controls preload="auto" playsinline src="${task.video}"></video>`
+          : "";
+        switchMediaTab("img");
+
+        renderGallery();
+        document.getElementById("taskModal").classList.add("open");
+        syncBodyModalState();
+      }
+
+      function switchMediaTab(mode) {
+        const isImg = mode === "img";
+        document.getElementById("tabImgBtn").classList.toggle("active", isImg);
+        document.getElementById("tabVidBtn").classList.toggle("active", !isImg);
+        document.getElementById("stepPills").style.display = isImg ? "flex" : "none";
+        document.getElementById("galleryStage").style.display = isImg ? "flex" : "none";
+        const imgs = (currentTask && currentTask.images) ? currentTask.images : [];
+        document.getElementById("galleryCaption").style.display = (isImg && imgs.length > 0) ? "flex" : "none";
+        document.getElementById("videoStage").classList.toggle("active", !isImg);
+        const vidEl = document.querySelector("#videoStage video");
+        if (isImg && vidEl) vidEl.pause();
+      }
+
+      document.getElementById("tabImgBtn").addEventListener("click", () => switchMediaTab("img"));
+      document.getElementById("tabVidBtn").addEventListener("click", () => switchMediaTab("vid"));
+
+      function closeTaskModal() {
+        const vidEl = document.querySelector("#videoStage video");
+        if (vidEl) vidEl.pause();
+        document.getElementById("taskModal").classList.remove("open");
+        syncBodyModalState();
+      }
+
+      function renderGallery() {
+        const stage = document.getElementById("galleryStage");
+        const capBar = document.getElementById("galleryCaption");
+        const capText = document.getElementById("captionText");
+        const pills = document.getElementById("stepPills");
+        const imgs = (currentTask && currentTask.images) ? currentTask.images : [];
+
+        if (imgs.length === 0) {
+          const stepListHtml = (currentTask && currentTask.steps && currentTask.steps.length)
+            ? `<div class="fallback-steps"><h4>Các bước thao tác (đang chờ bổ sung ảnh)</h4><ol>${currentTask.steps.map(s => `<li>${s}</li>`).join("")}</ol></div>`
+            : `<div class="gallery-empty"><strong>Chưa có nội dung hướng dẫn cho công việc này</strong></div>`;
+          stage.innerHTML = stepListHtml;
+          pills.innerHTML = "";
+          capBar.style.display = "none";
+          return;
+        }
+
+        const item = imgs[currentImgIdx];
+        pills.innerHTML = imgs.map((_, i) =>
+          `<button class="step-pill-btn ${i === currentImgIdx ? 'active' : ''}" data-idx="${i}" title="Bước ${i + 1}">${i + 1}</button>`
+        ).join("");
+        pills.querySelectorAll(".step-pill-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            currentImgIdx = parseInt(btn.getAttribute("data-idx"), 10);
+            renderGallery();
+          });
+        });
+
+        zoomScale = 1; panX = 0; panY = 0;
+        stage.classList.remove("zoomed", "dragging");
+        stage.innerHTML = `
+          <div class="zoom-hint">
+            <span>Lăn chuột để zoom:</span>
+            <button class="zoom-mini-btn" id="zoomOutBtn" title="Thu nhỏ">−</button>
+            <span id="zoomPctLabel">100%</span>
+            <button class="zoom-mini-btn" id="zoomInBtn" title="Phóng to">+</button>
+            <button class="zoom-mini-btn" id="zoomResetBtn" title="Về 100%">Reset</button>
+          </div>
+          <img src="${item.src}" alt="${item.caption || ''}" draggable="false" />
+        `;
+        document.getElementById("zoomInBtn").addEventListener("click", () => {
+          zoomScale = Math.min(3.5, zoomScale + 0.35);
+          applyZoom();
+        });
+        document.getElementById("zoomOutBtn").addEventListener("click", () => {
+          zoomScale = Math.max(1, zoomScale - 0.35);
+          applyZoom();
+        });
+        document.getElementById("zoomResetBtn").addEventListener("click", resetZoom);
+        const stepDetail = (currentTask.steps && currentTask.steps[currentImgIdx])
+          ? currentTask.steps[currentImgIdx]
+          : (item.caption || "");
+        const formattedDetail = stepDetail.replace(/\[(\d+)\]/g, '<span class="inline-num">$1</span>');
+        capText.innerHTML = `<strong>Bước ${currentImgIdx + 1}/${imgs.length}:</strong> ${formattedDetail}`;
+        capBar.style.display = "flex";
+        document.getElementById("prevImgBtn").disabled = currentImgIdx === 0;
+        document.getElementById("nextImgBtn").disabled = currentImgIdx === imgs.length - 1;
+      }
+
+      document.querySelectorAll("[data-node]").forEach(el => {
+        el.addEventListener("click", () => {
+          openStageModal(el.getAttribute("data-node"));
+        });
+      });
+
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeSys = btn.getAttribute("data-sys");
+          document.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b === btn));
+          syncDiagram();
+          if (activeNodeId && document.getElementById("stageModal").classList.contains("open")) {
+            renderPanel(activeNodeId);
+          }
+        });
+      });
+
+      document.getElementById("stageCloseBtn").addEventListener("click", closeStageModal);
+      document.getElementById("stageModal").addEventListener("click", e => {
+        if (e.target.id === "stageModal") closeStageModal();
+      });
+      document.getElementById("modalBackBtn").addEventListener("click", () => {
+        closeTaskModal();
+        if (currentNode) openStageModal(currentNode.id);
+      });
+
+      // Wheel zoom & drag-to-pan on galleryStage
+      const gStage = document.getElementById("galleryStage");
+      gStage.addEventListener("wheel", e => {
+        if (!gStage.querySelector("img")) return;
+        e.preventDefault();
+        const delta = e.deltaY < 0 ? 0.2 : -0.2;
+        zoomScale = Math.min(3.5, Math.max(1, zoomScale + delta));
+        applyZoom();
+      }, { passive: false });
+      gStage.addEventListener("mousedown", e => {
+        if (zoomScale <= 1 || e.target.tagName !== "IMG") return;
+        isDragging = true;
+        dragStartX = e.clientX - panX;
+        dragStartY = e.clientY - panY;
+        gStage.classList.add("dragging");
+      });
+      window.addEventListener("mousemove", e => {
+        if (!isDragging) return;
+        panX = e.clientX - dragStartX;
+        panY = e.clientY - dragStartY;
+        applyZoom();
+      });
+      window.addEventListener("mouseup", () => {
+        if (!isDragging) return;
+        isDragging = false;
+        gStage.classList.remove("dragging");
+      });
+      gStage.addEventListener("dblclick", e => {
+        if (e.target.tagName !== "IMG") return;
+        zoomScale = zoomScale > 1 ? 1 : 2;
+        if (zoomScale === 1) { panX = 0; panY = 0; }
+        applyZoom();
+      });
+
+      // Fullscreen toggle for modal
+      const modalBackdrop = document.getElementById("taskModal");
+      const modalFullBtn = document.getElementById("modalFullBtn");
+      modalFullBtn.addEventListener("click", () => {
+        const isFull = modalBackdrop.classList.toggle("is-fullscreen");
+        modalFullBtn.textContent = isFull ? "🗗 Thu gọn" : "⛶ Phóng to";
+      });
+
+      document.getElementById("modalCloseBtn").addEventListener("click", closeTaskModal);
+      document.getElementById("taskModal").addEventListener("click", e => {
+        if (e.target.id === "taskModal") closeTaskModal();
+      });
+      document.getElementById("prevImgBtn").addEventListener("click", () => {
+        if (currentImgIdx > 0) { currentImgIdx--; renderGallery(); }
+      });
+      document.getElementById("nextImgBtn").addEventListener("click", () => {
+        if (currentTask && currentImgIdx < currentTask.images.length - 1) { currentImgIdx++; renderGallery(); }
+      });
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") {
+          if (document.getElementById("taskModal").classList.contains("open")) { closeTaskModal(); return; }
+          if (document.getElementById("stageModal").classList.contains("open")) { closeStageModal(); return; }
+        }
+        if (!document.getElementById("taskModal").classList.contains("open")) return;
+        if (e.key === "ArrowLeft" && currentImgIdx > 0) { currentImgIdx--; renderGallery(); }
+        if (e.key === "ArrowRight" && currentTask && currentImgIdx < currentTask.images.length - 1) { currentImgIdx++; renderGallery(); }
+      });
+
+      updateStats();
+      syncDiagram();
+    })();
+  </script>
+</body>
+</html>
