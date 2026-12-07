@@ -503,8 +503,8 @@ const SHARED_TASKS = {
     id: "bms-collect-debt",
     group: "Thanh toán & Đối soát",
     title: "Thu cước đối với KH ghi nợ",
-    system: "BMS",
-    description: "Thực hiện đối soát và thu cước đối với khách hàng ghi nợ trên phân hệ BMS.",
+    system: "EOMS",
+    description: "Thực hiện đối soát và thu cước đối với khách hàng ghi nợ trên phân hệ EOMS.",
     steps: [],
     images: []
   },
@@ -512,8 +512,8 @@ const SHARED_TASKS = {
     id: "bms-pay-cod",
     group: "Thanh toán & Đối soát",
     title: "Chi COD",
-    system: "BMS",
-    description: "Thực hiện chi trả tiền thu hộ COD cho khách hàng trên phân hệ BMS.",
+    system: "EOMS",
+    description: "Thực hiện chi trả tiền thu hộ COD cho khách hàng trên phân hệ EOMS.",
     steps: [],
     images: []
   }
