@@ -498,6 +498,24 @@ const SHARED_TASKS = {
       "Quét mã túi đối với túi hàng; quét mã vận đơn đối với kiện đi ngoài để đưa vào vị trí chờ giao."
     ],
     images: []
+  },
+  bmsCollectDebt: {
+    id: "bms-collect-debt",
+    group: "Thanh toán & Đối soát",
+    title: "Thu cước đối với KH ghi nợ",
+    system: "BMS",
+    description: "Thực hiện đối soát và thu cước đối với khách hàng ghi nợ trên phân hệ BMS.",
+    steps: [],
+    images: []
+  },
+  bmsPayCod: {
+    id: "bms-pay-cod",
+    group: "Thanh toán & Đối soát",
+    title: "Chi COD",
+    system: "BMS",
+    description: "Thực hiện chi trả tiền thu hộ COD cho khách hàng trên phân hệ BMS.",
+    steps: [],
+    images: []
   }
 };
 
@@ -553,7 +571,9 @@ window.VLP_GUIDE_DATA = {
             { src: "images/vhx-handover-vcc3/05_xac_nhan_xe_day.png", caption: "Kiểm tra thông tin chuyến → Bấm Xác nhận xe đầy, in phiếu bàn giao" },
             { src: "images/vhx-handover-vcc3/06_hoan_thanh.png",      caption: "Xác nhận xe đầy hoàn thành (In lại phiếu hoặc Bắt đầu nhiệm vụ mới)" }
           ]
-        }
+        },
+        SHARED_TASKS.bmsCollectDebt,
+        SHARED_TASKS.bmsPayCod
       ]
     },
 
@@ -570,7 +590,9 @@ window.VLP_GUIDE_DATA = {
         SHARED_TASKS.eomsCreatePartial,
         SHARED_TASKS.eomsImportBulk,
         SHARED_TASKS.scsBagging,
-        SHARED_TASKS.scsStageWaiting
+        SHARED_TASKS.scsStageWaiting,
+        SHARED_TASKS.bmsCollectDebt,
+        SHARED_TASKS.bmsPayCod
       ]
     },
 
@@ -838,7 +860,9 @@ window.VLP_GUIDE_DATA = {
             { src: "images/bcvh-handover-vcc2/05_xac_nhan_xe_day.png",  caption: "Kiểm tra thông tin chuyến → Bấm Xác nhận xe đầy, in phiếu bàn giao" },
             { src: "images/bcvh-handover-vcc2/06_hoan_thanh.png",       caption: "Xác nhận xe đầy hoàn thành (In lại phiếu hoặc Bắt đầu nhiệm vụ mới)" }
           ]
-        }
+        },
+        SHARED_TASKS.bmsCollectDebt,
+        SHARED_TASKS.bmsPayCod
       ]
     },
 
