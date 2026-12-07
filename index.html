@@ -230,8 +230,7 @@
       stroke-width: 1.8;
       rx: 14;
       ry: 14;
-      filter: url(#cardShadow);
-      transition: all 0.2s ease;
+      transition: stroke 0.2s ease, fill 0.2s ease;
     }
     .node-group:hover .node-card-bg {
       stroke: #0b4ea2;
@@ -242,7 +241,6 @@
       stroke: #f59e0b;
       stroke-width: 3.2;
       fill: #fffdf5;
-      filter: url(#selectedGlow);
     }
     .node-accent-blue { fill: #0b4ea2; }
     .node-accent-emerald { fill: #059669; }
@@ -297,12 +295,7 @@
       stroke: rgba(255, 255, 255, 0.55);
       stroke-width: 2;
       stroke-dasharray: 5 11;
-      animation: flowMove 1.2s linear infinite;
       pointer-events: none;
-    }
-    @keyframes flowMove {
-      from { stroke-dashoffset: 32; }
-      to   { stroke-dashoffset: 0; }
     }
     .edge-group:hover .edge-path {
       stroke: #5b21b6;
@@ -326,8 +319,7 @@
       stroke-width: 2.2;
       rx: 15;
       ry: 15;
-      filter: url(#pillShadow);
-      transition: all 0.18s ease;
+      transition: fill 0.18s ease, stroke 0.18s ease;
     }
     .edge-group:hover .edge-pill {
       fill: #4c1d95;
