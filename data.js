@@ -1032,9 +1032,22 @@ window.VLP_GUIDE_DATA = {
           id: "btp-fail-redirect",
           title: "Phát không thành công (Chuyển tiếp)",
           system: "FMLM",
-          description: "Báo cáo phát không thành công và chọn hướng xử lý Chuyển tiếp.",
-          steps: [],
-          images: []
+          description: "Trên App FMLM Bưu tá: mở nhiệm vụ giao hàng, bấm ... → Thất bại, chọn lý do (KHÁCH HÀNG YÊU CẦU THAY ĐỔI ĐỊA CHỈ PHÁT), chọn giải pháp Chuyển tiếp sang địa chỉ mới, nhập mô tả địa chỉ/hướng chuyển tiếp mới và bấm Gửi.",
+          steps: [
+            "Tab Công việc: [1] Chọn mục Giao hàng → Tìm đơn hàng (VD: CP630005073VN) → [2] Bấm Bắt đầu (chọn Có xác nhận).",
+            "Trong màn hình CHI TIẾT NHIỆM VỤ: Bấm nút ... ở góc dưới trái → [1] Chọn Thất bại.",
+            "Màn hình BÁO CÁO NGOẠI LỆ: [1] Chọn Lý do * (KHÁCH HÀNG YÊU CẦU THAY ĐỔI ĐỊA CHỈ PHÁT) → [2] Chọn Giải pháp là Chuyển tiếp sang địa chỉ mới.",
+            "[1] Nhập Mô tả đăng ký (ghi rõ địa chỉ/hướng chuyển tiếp mới, VD: Fs ea kar) → [2] Bấm nút Gửi.",
+            "Hệ thống lưu báo cáo chuyển tiếp thành công: [1] Trạng thái nhiệm vụ chuyển sang Completed / Sign Failed."
+          ],
+          video: "videos/bt-deliver-redirect.mp4",
+          images: [
+            { src: "images/bt-deliver-redirect/01_bat_dau.png",         caption: "Tab Công việc → Giao hàng → Chọn đơn hàng → Bấm Bắt đầu" },
+            { src: "images/bt-deliver-redirect/02_chon_that_bai.png",   caption: "Chi tiết nhiệm vụ → Bấm nút ... → Chọn Thất bại" },
+            { src: "images/bt-deliver-redirect/03_ly_do_giai_phap.png", caption: "Chọn Lý do (Thay đổi địa chỉ phát) & Giải pháp Chuyển tiếp sang địa chỉ mới" },
+            { src: "images/bt-deliver-redirect/04_mo_ta_gui.png",       caption: "Nhập Mô tả địa chỉ/hướng chuyển tiếp mới → Bấm Gửi" },
+            { src: "images/bt-deliver-redirect/05_hoan_thanh.png",      caption: "Trạng thái chuyển Completed / Sign Failed (Chuyển tiếp)" }
+          ]
         },
         {
           id: "btp-partial",
