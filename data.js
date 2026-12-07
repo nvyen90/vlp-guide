@@ -364,23 +364,29 @@ const SHARED_TASKS = {
     id: "bcvh-handle-return",
     title: "Xử lý chuyển hoàn",
     system: "FMLM",
-    description: "Trên FMLM tại BCVH phát: vào Quản lý ngoại lệ, bấm Xử lý đơn phát không thành công, chọn Handle Type Process → Nhóm phương án Tạo đơn chiều về → Phương án Hoàn trả về bưu cục gốc (hoặc Hoàn trả toàn bộ cho người gửi), nhập Remark và bấm Submit.",
+    description: "Trên FMLM: xử lý ngoại lệ tạo đơn chiều về, mở Mã đơn hàng liên quan để copy Số hiệu chuyển trả mới, sau đó sang Bàn làm việc quét (SCS) → Đóng túi nhiều cấp để đóng túi chiều hoàn và in nhãn túi.",
     steps: [
       "[1] Chọn phân hệ FMLM → [2] Tại menu bên trái chọn Quản lý ngoại lệ.",
-      "Trong danh sách Quản lý ngoại lệ: [1] Tìm đơn phát không thành công cần chuyển hoàn (Delivery Failed) → [2] Bấm Xử lý tại cột Thao tác.",
-      "Trong cửa sổ Xử lý ngoại lệ (Processing Form): [1] Chọn Handle Type là Process → [2] Tại Nhóm phương án xử lý * chọn Tạo đơn chiều về.",
-      "Tại mục Phương án xử lý *: [1] Chọn Hoàn trả về bưu cục gốc (hoặc Hoàn trả toàn bộ cho người gửi).",
-      "[1] Nhập Remark (ghi chú xử lý) → [2] Bấm nút Submit để tạo đơn chuyển hoàn.",
-      "Hệ thống lưu thành công và tự động sinh đơn chiều về: [1] Hiển thị Mã đơn hàng liên quan (VD: VNPE26120700000107)."
+      "Trong Quản lý ngoại lệ: [1] Tìm theo Mã vận đơn (VD: CP630005060VN, TỪ CHỐI NHẬN HÀNG) → [2] Bấm Xử lý tại cột Thao tác.",
+      "Trong cửa sổ Xử lý ngoại lệ (Processing Form): [1] Chọn Handle Type là Process → [2] Nhóm phương án xử lý: Tạo đơn chiều về → [3] Phương án xử lý: Hoàn trả toàn bộ cho người gửi (hoặc Hoàn trả về bưu cục gốc).",
+      "[1] Nhập Remark (ghi chú, VD: Từ chối nhận. Chuyển hoàn cho SDR) → [2] Bấm nút Submit.",
+      "Hệ thống tự động sinh đơn chiều về: [1] Bấm vào Mã đơn hàng liên quan (VD: VNPE26120700000115) để mở chi tiết đơn hoàn.",
+      "Trong Chi tiết đơn hàng (mục Kiện hàng 1): [1] Lấy/copy Mã vận đơn mới của đơn chuyển hoàn (VD: CP620004056VN).",
+      "Chuyển sang Bàn làm việc quét (SCS) → mục Tồn kho → [1] Chọn Đóng túi nhiều cấp (thiết lập trạm làm việc & bấm Bắt đầu đóng bao).",
+      "[1] Quét/nhập Mã vận đơn hoàn mới (CP620004056VN) → [2] Hệ thống chia vào ô CHUTE-001 (hướng KTC1 Đắk Lắk) → Bấm Đóng tại ô chia → Xác nhận đóng.",
+      "Mở ô CHUTE-001 vừa đóng: [1] Bấm In nhãn túi để dán lên túi chuyển hoàn → [2] Bấm Kết thúc tác vụ phân loại."
     ],
     video: "videos/bcvh-handle-return.mp4",
     images: [
-      { src: "images/bcvh-handle-return/01_menu.png",           caption: "Chọn phân hệ FMLM → Menu trái Quản lý ngoại lệ" },
-      { src: "images/bcvh-handle-return/02_chon_xu_ly.png",     caption: "Tìm đơn phát không thành công cần chuyển hoàn → Bấm Xử lý" },
-      { src: "images/bcvh-handle-return/03_nhom_phuong_an.png", caption: "Chọn Handle Type: Process → Nhóm phương án xử lý: Tạo đơn chiều về" },
-      { src: "images/bcvh-handle-return/04_phuong_an.png",      caption: "Chọn Phương án xử lý: Hoàn trả về bưu cục gốc (hoặc Hoàn trả toàn bộ cho người gửi)" },
-      { src: "images/bcvh-handle-return/05_remark_submit.png",  caption: "Nhập Remark (ghi chú) → Bấm nút Submit" },
-      { src: "images/bcvh-handle-return/06_done.png",           caption: "Hệ thống tự động sinh Mã đơn hàng liên quan (đơn chuyển hoàn mới)" }
+      { src: "images/bcvh-handle-return/01_menu.png",             caption: "Chọn phân hệ FMLM → Menu trái Quản lý ngoại lệ" },
+      { src: "images/bcvh-handle-return/02_chon_xu_ly.png",       caption: "Tìm vận đơn phát không thành công → Bấm Xử lý" },
+      { src: "images/bcvh-handle-return/03_phuong_an.png",        caption: "Chọn Handle Type: Process → Tạo đơn chiều về → Hoàn trả toàn bộ cho người gửi" },
+      { src: "images/bcvh-handle-return/04_remark_submit.png",    caption: "Nhập Remark (ghi chú) → Bấm nút Submit" },
+      { src: "images/bcvh-handle-return/05_mo_don_hoan.png",      caption: "Bấm vào Mã đơn hàng liên quan (đơn hoàn mới sinh) để mở chi tiết" },
+      { src: "images/bcvh-handle-return/06_copy_shbg_hoan.png",   caption: "Copy Mã vận đơn mới của đơn chuyển hoàn (VD: CP620004056VN)" },
+      { src: "images/bcvh-handle-return/07_chon_dong_tui.png",    caption: "Chuyển sang Bàn làm việc quét (SCS) → Tồn kho → Đóng túi nhiều cấp" },
+      { src: "images/bcvh-handle-return/08_quet_dong_tui.png",    caption: "Quét Mã vận đơn hoàn mới vào ô CHUTE-001 → Bấm Đóng → Xác nhận đóng" },
+      { src: "images/bcvh-handle-return/09_in_nhan_ket_thuc.png", caption: "Mở ô CHUTE-001 bấm In nhãn túi → Bấm Kết thúc tác vụ phân loại" }
     ]
   },
   scsBagging: {
@@ -1005,9 +1011,22 @@ window.VLP_GUIDE_DATA = {
           id: "btp-fail-return",
           title: "Phát không thành công (Chuyển hoàn)",
           system: "FMLM",
-          description: "Báo cáo phát không thành công và chọn hướng xử lý Chuyển hoàn.",
-          steps: [],
-          images: []
+          description: "Trên App FMLM Bưu tá: mở nhiệm vụ giao hàng, bấm ... → Thất bại, chọn lý do (VD: TỪ CHỐI NHẬN HÀNG), chọn giải pháp Chuyển hoàn cho người gửi, nhập mô tả và bấm Gửi.",
+          steps: [
+            "Tab Công việc: [1] Chọn mục Giao hàng → Tìm đơn hàng (VD: CP630005060VN) → [2] Bấm Bắt đầu (chọn Có xác nhận).",
+            "Trong màn hình CHI TIẾT NHIỆM VỤ: Bấm nút ... ở góc dưới trái → [1] Chọn Thất bại.",
+            "Màn hình BÁO CÁO NGOẠI LỆ: [1] Chọn Lý do * (VD: TỪ CHỐI NHẬN HÀNG) → [2] Chọn Giải pháp là Chuyển hoàn cho người gửi.",
+            "[1] Nhập Mô tả đăng ký (VD: Từ chối nhận, CH) → [2] Tải lên Hình ảnh bằng chứng (nếu cần) → Bấm nút Gửi.",
+            "Hệ thống lưu báo cáo chuyển hoàn thành công: [1] Trạng thái nhiệm vụ chuyển sang Completed / Sign Failed."
+          ],
+          video: "videos/bt-deliver-return.mp4",
+          images: [
+            { src: "images/bt-deliver-return/01_bat_dau.png",          caption: "Tab Công việc → Giao hàng → Chọn đơn hàng → Bấm Bắt đầu" },
+            { src: "images/bt-deliver-return/02_chon_that_bai.png",    caption: "Chi tiết nhiệm vụ → Bấm nút ... → Chọn Thất bại" },
+            { src: "images/bt-deliver-return/03_ly_do_giai_phap.png",  caption: "Chọn Lý do (Từ chối nhận hàng) và Giải pháp Chuyển hoàn cho người gửi" },
+            { src: "images/bt-deliver-return/04_mo_ta_gui.png",        caption: "Nhập Mô tả đăng ký, tải hình ảnh (nếu cần) → Bấm Gửi" },
+            { src: "images/bt-deliver-return/05_hoan_thanh.png",       caption: "Trạng thái chuyển Completed / Sign Failed (Chuyển hoàn)" }
+          ]
         },
         {
           id: "btp-fail-redirect",
