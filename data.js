@@ -326,7 +326,7 @@ const SHARED_TASKS = {
   },
   bcvhReceiveDelivery: {
     id: "bcvh-receive-delivery",
-    title: "Nhận hàng phát nhập kho tại BCVH (Phát)",
+    title: "Nhận hàng từ xe VCC2 (Nhận hàng phát)",
     system: "SCS",
     description: "Trên Bàn làm việc quét (SCS) tại BCVH Phát: vào Nhập kho (không có mã chuyến), bấm + Tạo nhiệm vụ nhập kho mới, quét mã vận đơn / kiện hàng và bấm Hoàn tất nhập kho.",
     steps: [
@@ -343,7 +343,7 @@ const SHARED_TASKS = {
   },
   bcvhSortShelf: {
     id: "bcvh-sort-shelf",
-    title: "Sắp hàng lên ô kệ bưu tá (Phân hàng vào tuyến phát)",
+    title: "Xếp hàng lên kệ (Phân hàng cho bưu tá)",
     system: "SCS",
     description: "Trên Bàn làm việc quét (SCS): vào Tồn kho → Xếp hàng lên kệ, quét mã vận đơn, bấm Chọn ô và chọn đúng ô/tuyến của bưu tá để đưa hàng vào vị trí.",
     steps: [
