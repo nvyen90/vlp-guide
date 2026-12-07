@@ -1292,7 +1292,7 @@
         const heading = document.getElementById("panelHeading");
         if (!node) return;
 
-        heading.textContent = `Công việc tại: ${node.label}`;
+        heading.textContent = node.label;
         const tasks = activeSys === "ALL"
           ? node.tasks
           : node.tasks.filter(t => t.system === activeSys);

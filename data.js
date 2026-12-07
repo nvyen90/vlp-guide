@@ -1109,9 +1109,26 @@ window.VLP_GUIDE_DATA = {
           group: "Phát thành công",
           title: "Phát đồng kiểm",
           system: "FMLM",
-          description: "Quy trình bưu tá thực hiện phát hàng đồng kiểm cùng người nhận.",
-          steps: [],
-          images: []
+          description: "Quy trình bưu tá thực hiện phát hàng đồng kiểm số lượng bưu gửi trên App FMLM: xác nhận đồng kiểm, ký Biên bản giao nhận PDF, ký Biên nhận trên ứng dụng, chụp ảnh giao hàng và bấm Xác nhận.",
+          steps: [
+            "Trong màn hình CHI TIẾT NHIỆM VỤ: [1] Kiểm tra Yêu cầu VAS (Đồng kiểm số lượng bưu gửi) & danh sách kiện hàng → [2] Bấm nút Ký (chọn Self Sign).",
+            "Trên màn hình KÝ TRỰC TIẾP (mục Đồng kiểm số lượng bưu gửi): [1] Bấm Xác nhận tại mục Required confirmation → [2] Bấm Ký tên để mở Biên bản giao nhận PDF.",
+            "Trên màn hình KÝ PDF (BIÊN BẢN GIAO NHẬN): Kiểm tra thông tin hàng hóa đồng kiểm → [1] Bấm Ký tên ở dưới cùng (cho khách hàng ký và bấm Xác nhận).",
+            "Xem lại chữ ký đã gắn lên BIÊN BẢN GIAO NHẬN → [1] Bấm Xác nhận (mục Đồng kiểm chuyển sang Đã xử lý).",
+            "Kéo xuống dưới: [1] Tại mục Biên nhận bấm Chạm để ký (lấy chữ ký nhận hàng trên app) → [2] Tại mục Receiver Photo * bấm + Tải lên chụp ảnh giao hàng.",
+            "Kiểm tra đã đủ chữ ký Biên bản đồng kiểm, chữ ký Biên nhận và ảnh giao hàng → [1] Bấm nút Xác nhận ở dưới cùng.",
+            "Hoàn tất phát đồng kiểm: [1] Trạng thái nhiệm vụ chuyển sang Completed / Signed (các kiện đồng kiểm đều tích xanh)."
+          ],
+          video: "videos/bt-deliver-inspect.mp4",
+          images: [
+            { src: "images/bt-deliver-inspect/01_chi_tiet.png",          caption: "Kiểm tra Yêu cầu VAS (Đồng kiểm) & danh sách kiện → Bấm Ký → Self Sign" },
+            { src: "images/bt-deliver-inspect/02_xac_nhan_ky_pdf.png",   caption: "Bấm Xác nhận đồng kiểm → Bấm Ký tên mở Biên bản giao nhận PDF" },
+            { src: "images/bt-deliver-inspect/03_ky_bien_ban_pdf.png",   caption: "Kiểm tra Biên bản giao nhận đồng kiểm → Bấm Ký tên ở dưới cùng" },
+            { src: "images/bt-deliver-inspect/04_xac_nhan_pdf.png",      caption: "Kiểm tra chữ ký trên Biên bản giao nhận PDF → Bấm Xác nhận" },
+            { src: "images/bt-deliver-inspect/05_ky_bien_nhan_anh.png",  caption: "Bấm Chạm để ký (Biên nhận) và + Tải lên (Ảnh giao hàng)" },
+            { src: "images/bt-deliver-inspect/06_xac_nhan_hoan_tat.png", caption: "Kiểm tra đủ chữ ký & ảnh giao hàng → Bấm nút Xác nhận" },
+            { src: "images/bt-deliver-inspect/07_hoan_thanh.png",        caption: "Trạng thái chuyển Completed / Signed — Hoàn tất phát đồng kiểm" }
+          ]
         },
         {
           id: "btp-fail-redeliver",
