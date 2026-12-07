@@ -1332,7 +1332,7 @@
         let tasksHtml = "";
         if (tasks.length === 0) {
           tasksHtml = `<div style="text-align:center;padding:42px 16px;color:#64748b">Chưa có công việc ở công đoạn này.</div>`;
-        } else if (nodeId === "bcvh-di" && tasks.some(t => t.group)) {
+        } else if (["bcvh-di", "bt-phat"].includes(nodeId) && tasks.some(t => t.group)) {
           const groupOrder = [];
           const groupMap = {};
           tasks.forEach(t => {

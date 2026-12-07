@@ -965,6 +965,7 @@ window.VLP_GUIDE_DATA = {
       tasks: [
         {
           id: "btp-success",
+          group: "Phát thành công",
           title: "Phát thành công",
           system: "FMLM",
           description: "Quét mã vận đơn nhận đi phát, bấm Bắt đầu, chọn Ký → Self Sign, lấy chữ ký điện tử, chụp ảnh giao hàng (Receiver Photo) và bấm Xác nhận hoàn thành.",
@@ -987,71 +988,29 @@ window.VLP_GUIDE_DATA = {
           ]
         },
         {
-          id: "btp-fail-redeliver",
-          title: "Phát không thành công (Phát lại)",
+          id: "btp-cod",
+          group: "Phát thành công",
+          title: "Phát thành công COD",
           system: "FMLM",
-          description: "Báo cáo ngoại lệ phát không thành công và chọn hướng xử lý Phát lại (trong chuyến phát tiếp theo hoặc ngày làm việc tiếp theo).",
+          description: "Quy trình bưu tá thực hiện phát hàng có thu hộ COD trên App FMLM: mở nhiệm vụ giao hàng COD, bấm Thanh toán, chọn VietQR hoặc Tiền mặt và bấm Xác nhận thanh toán.",
           steps: [
-            "Trong màn hình CHI TIẾT NHIỆM VỤ: Bấm nút ... ở góc dưới trái → [1] Chọn Thất bại.",
-            "Màn hình BÁO CÁO NGOẠI LỆ: [1] Chọn Lý do * (VD: KHÔNG LIÊN LẠC ĐƯỢC VỚI NGƯỜI NHẬN) → [2] Chọn Giải pháp (Phát lại trong chuyến phát tiếp theo hoặc Phát lại vào ngày làm việc tiếp theo).",
-            "[1] Nhập Mô tả đăng ký → [2] Tại mục Hình ảnh bấm + Tải lên chụp ảnh bằng chứng.",
-            "Kiểm tra ảnh đã tải lên đầy đủ → [1] Bấm nút Gửi.",
-            "Hệ thống lưu báo cáo thành công: [1] Trạng thái nhiệm vụ chuyển sang Completed / Sign Failed."
+            "Tab Công việc: [1] Chọn mục Giao hàng → Tìm đơn hàng COD (VD: CP630005039VN) → [2] Bấm Bắt đầu (chọn Có xác nhận).",
+            "Trong CHI TIẾT NHIỆM VỤ: [1] Kiểm tra Yêu cầu VAS (Phát hàng thu tiền COD) và Số tiền phí (VD: 500.000 đ) → [2] Bấm nút Thanh toán.",
+            "Màn hình THANH TOÁN ONLINE: Chọn phương thức thu tiền COD [1] QR Ebanking (VietQR) hoặc [2] Tiền mặt.",
+            "Màn hình XÁC NHẬN GIAO DỊCH: Kiểm tra Mã đơn hàng & Số tiền thanh toán → [1] Bấm Xác nhận thanh toán (sau đó tiến hành ký nhận & chụp ảnh giao hàng)."
           ],
-          video: "videos/bt-deliver-failed.mp4",
+          video: "videos/bt-deliver-cod.mp4",
           images: [
-            { src: "images/bt-deliver-failed/01_chon_that_bai.png", caption: "Chi tiết nhiệm vụ → Bấm nút ... → Chọn Thất bại" },
-            { src: "images/bt-deliver-failed/02_chon_ly_do.png",    caption: "Chọn Lý do phát không thành công và Giải pháp Phát lại" },
-            { src: "images/bt-deliver-failed/03_mo_ta_anh.png",     caption: "Nhập Mô tả đăng ký → Bấm + Tải lên chụp ảnh bằng chứng" },
-            { src: "images/bt-deliver-failed/04_gui_bao_cao.png",   caption: "Kiểm tra đầy đủ thông tin và hình ảnh → Bấm Gửi" },
-            { src: "images/bt-deliver-failed/05_hoan_thanh.png",    caption: "Trạng thái chuyển Completed / Sign Failed" }
-          ]
-        },
-        {
-          id: "btp-fail-return",
-          title: "Phát không thành công (Chuyển hoàn)",
-          system: "FMLM",
-          description: "Trên App FMLM Bưu tá: mở nhiệm vụ giao hàng, bấm ... → Thất bại, chọn lý do (VD: TỪ CHỐI NHẬN HÀNG), chọn giải pháp Chuyển hoàn cho người gửi, nhập mô tả và bấm Gửi.",
-          steps: [
-            "Tab Công việc: [1] Chọn mục Giao hàng → Tìm đơn hàng (VD: CP630005060VN) → [2] Bấm Bắt đầu (chọn Có xác nhận).",
-            "Trong màn hình CHI TIẾT NHIỆM VỤ: Bấm nút ... ở góc dưới trái → [1] Chọn Thất bại.",
-            "Màn hình BÁO CÁO NGOẠI LỆ: [1] Chọn Lý do * (VD: TỪ CHỐI NHẬN HÀNG) → [2] Chọn Giải pháp là Chuyển hoàn cho người gửi.",
-            "[1] Nhập Mô tả đăng ký (VD: Từ chối nhận, CH) → [2] Tải lên Hình ảnh bằng chứng (nếu cần) → Bấm nút Gửi.",
-            "Hệ thống lưu báo cáo chuyển hoàn thành công: [1] Trạng thái nhiệm vụ chuyển sang Completed / Sign Failed."
-          ],
-          video: "videos/bt-deliver-return.mp4",
-          images: [
-            { src: "images/bt-deliver-return/01_bat_dau.png",          caption: "Tab Công việc → Giao hàng → Chọn đơn hàng → Bấm Bắt đầu" },
-            { src: "images/bt-deliver-return/02_chon_that_bai.png",    caption: "Chi tiết nhiệm vụ → Bấm nút ... → Chọn Thất bại" },
-            { src: "images/bt-deliver-return/03_ly_do_giai_phap.png",  caption: "Chọn Lý do (Từ chối nhận hàng) và Giải pháp Chuyển hoàn cho người gửi" },
-            { src: "images/bt-deliver-return/04_mo_ta_gui.png",        caption: "Nhập Mô tả đăng ký, tải hình ảnh (nếu cần) → Bấm Gửi" },
-            { src: "images/bt-deliver-return/05_hoan_thanh.png",       caption: "Trạng thái chuyển Completed / Sign Failed (Chuyển hoàn)" }
-          ]
-        },
-        {
-          id: "btp-fail-redirect",
-          title: "Phát không thành công (Chuyển tiếp)",
-          system: "FMLM",
-          description: "Trên App FMLM Bưu tá: mở nhiệm vụ giao hàng, bấm ... → Thất bại, chọn lý do (KHÁCH HÀNG YÊU CẦU THAY ĐỔI ĐỊA CHỈ PHÁT), chọn giải pháp Chuyển tiếp sang địa chỉ mới, nhập mô tả địa chỉ/hướng chuyển tiếp mới và bấm Gửi.",
-          steps: [
-            "Tab Công việc: [1] Chọn mục Giao hàng → Tìm đơn hàng (VD: CP630005073VN) → [2] Bấm Bắt đầu (chọn Có xác nhận).",
-            "Trong màn hình CHI TIẾT NHIỆM VỤ: Bấm nút ... ở góc dưới trái → [1] Chọn Thất bại.",
-            "Màn hình BÁO CÁO NGOẠI LỆ: [1] Chọn Lý do * (KHÁCH HÀNG YÊU CẦU THAY ĐỔI ĐỊA CHỈ PHÁT) → [2] Chọn Giải pháp là Chuyển tiếp sang địa chỉ mới.",
-            "[1] Nhập Mô tả đăng ký (ghi rõ địa chỉ/hướng chuyển tiếp mới, VD: Fs ea kar) → [2] Bấm nút Gửi.",
-            "Hệ thống lưu báo cáo chuyển tiếp thành công: [1] Trạng thái nhiệm vụ chuyển sang Completed / Sign Failed."
-          ],
-          video: "videos/bt-deliver-redirect.mp4",
-          images: [
-            { src: "images/bt-deliver-redirect/01_bat_dau.png",         caption: "Tab Công việc → Giao hàng → Chọn đơn hàng → Bấm Bắt đầu" },
-            { src: "images/bt-deliver-redirect/02_chon_that_bai.png",   caption: "Chi tiết nhiệm vụ → Bấm nút ... → Chọn Thất bại" },
-            { src: "images/bt-deliver-redirect/03_ly_do_giai_phap.png", caption: "Chọn Lý do (Thay đổi địa chỉ phát) & Giải pháp Chuyển tiếp sang địa chỉ mới" },
-            { src: "images/bt-deliver-redirect/04_mo_ta_gui.png",       caption: "Nhập Mô tả địa chỉ/hướng chuyển tiếp mới → Bấm Gửi" },
-            { src: "images/bt-deliver-redirect/05_hoan_thanh.png",      caption: "Trạng thái chuyển Completed / Sign Failed (Chuyển tiếp)" }
+            { src: "images/bt-deliver-cod/01_bat_dau.png",      caption: "Tab Công việc → Giao hàng → Chọn đơn hàng COD → Bấm Bắt đầu" },
+            { src: "images/bt-deliver-cod/02_chi_tiet_cod.png", caption: "Kiểm tra Yêu cầu VAS (COD) & Số tiền thu hộ → Bấm Thanh toán" },
+            { src: "images/bt-deliver-cod/03_chon_pttt.png",    caption: "Chọn phương thức thu tiền COD: QR Ebanking (VietQR) hoặc Tiền mặt" },
+            { src: "images/bt-deliver-cod/04_xac_nhan_gd.png",  caption: "Kiểm tra thông tin giao dịch → Bấm Xác nhận thanh toán" }
           ]
         },
         {
           id: "btp-partial",
-          title: "Phát 1 phần",
+          group: "Phát thành công",
+          title: "Phát thành công 1 phần",
           system: "FMLM",
           description: "Thực hiện phát 1 phần cho đơn hàng nhiều kiện/sản phẩm: chọn Hoàn trả các kiện từ chối nhận, nhập lý do, mô tả, chụp ảnh bằng chứng và bấm Gửi.",
           steps: [
@@ -1074,6 +1033,7 @@ window.VLP_GUIDE_DATA = {
         },
         {
           id: "btp-inspect",
+          group: "Phát thành công",
           title: "Phát đồng kiểm",
           system: "FMLM",
           description: "Quy trình bưu tá thực hiện phát hàng đồng kiểm cùng người nhận.",
@@ -1081,22 +1041,69 @@ window.VLP_GUIDE_DATA = {
           images: []
         },
         {
-          id: "btp-cod",
-          title: "Phát thu hộ",
+          id: "btp-fail-redeliver",
+          group: "Phát không thành công",
+          title: "Phát không thành công (Phát lại)",
           system: "FMLM",
-          description: "Quy trình bưu tá thực hiện phát hàng có thu hộ COD trên App FMLM: mở nhiệm vụ giao hàng COD, bấm Thanh toán, chọn VietQR hoặc Tiền mặt và bấm Xác nhận thanh toán.",
+          description: "Báo cáo ngoại lệ phát không thành công và chọn hướng xử lý Phát lại (trong chuyến phát tiếp theo hoặc ngày làm việc tiếp theo).",
           steps: [
-            "Tab Công việc: [1] Chọn mục Giao hàng → Tìm đơn hàng COD (VD: CP630005039VN) → [2] Bấm Bắt đầu (chọn Có xác nhận).",
-            "Trong CHI TIẾT NHIỆM VỤ: [1] Kiểm tra Yêu cầu VAS (Phát hàng thu tiền COD) và Số tiền phí (VD: 500.000 đ) → [2] Bấm nút Thanh toán.",
-            "Màn hình THANH TOÁN ONLINE: Chọn phương thức thu tiền COD [1] QR Ebanking (VietQR) hoặc [2] Tiền mặt.",
-            "Màn hình XÁC NHẬN GIAO DỊCH: Kiểm tra Mã đơn hàng & Số tiền thanh toán → [1] Bấm Xác nhận thanh toán (sau đó tiến hành ký nhận & chụp ảnh giao hàng)."
+            "Trong màn hình CHI TIẾT NHIỆM VỤ: Bấm nút ... ở góc dưới trái → [1] Chọn Thất bại.",
+            "Màn hình BÁO CÁO NGOẠI LỆ: [1] Chọn Lý do * (VD: KHÔNG LIÊN LẠC ĐƯỢC VỚI NGƯỜI NHẬN) → [2] Chọn Giải pháp (Phát lại trong chuyến phát tiếp theo hoặc Phát lại vào ngày làm việc tiếp theo).",
+            "[1] Nhập Mô tả đăng ký → [2] Tại mục Hình ảnh bấm + Tải lên chụp ảnh bằng chứng.",
+            "Kiểm tra ảnh đã tải lên đầy đủ → [1] Bấm nút Gửi.",
+            "Hệ thống lưu báo cáo thành công: [1] Trạng thái nhiệm vụ chuyển sang Completed / Sign Failed."
           ],
-          video: "videos/bt-deliver-cod.mp4",
+          video: "videos/bt-deliver-failed.mp4",
           images: [
-            { src: "images/bt-deliver-cod/01_bat_dau.png",      caption: "Tab Công việc → Giao hàng → Chọn đơn hàng COD → Bấm Bắt đầu" },
-            { src: "images/bt-deliver-cod/02_chi_tiet_cod.png", caption: "Kiểm tra Yêu cầu VAS (COD) & Số tiền thu hộ → Bấm Thanh toán" },
-            { src: "images/bt-deliver-cod/03_chon_pttt.png",    caption: "Chọn phương thức thu tiền COD: QR Ebanking (VietQR) hoặc Tiền mặt" },
-            { src: "images/bt-deliver-cod/04_xac_nhan_gd.png",  caption: "Kiểm tra thông tin giao dịch → Bấm Xác nhận thanh toán" }
+            { src: "images/bt-deliver-failed/01_chon_that_bai.png", caption: "Chi tiết nhiệm vụ → Bấm nút ... → Chọn Thất bại" },
+            { src: "images/bt-deliver-failed/02_chon_ly_do.png",    caption: "Chọn Lý do phát không thành công và Giải pháp Phát lại" },
+            { src: "images/bt-deliver-failed/03_mo_ta_anh.png",     caption: "Nhập Mô tả đăng ký → Bấm + Tải lên chụp ảnh bằng chứng" },
+            { src: "images/bt-deliver-failed/04_gui_bao_cao.png",   caption: "Kiểm tra đầy đủ thông tin và hình ảnh → Bấm Gửi" },
+            { src: "images/bt-deliver-failed/05_hoan_thanh.png",    caption: "Trạng thái chuyển Completed / Sign Failed" }
+          ]
+        },
+        {
+          id: "btp-fail-return",
+          group: "Phát không thành công",
+          title: "Phát không thành công (Chuyển hoàn)",
+          system: "FMLM",
+          description: "Trên App FMLM Bưu tá: mở nhiệm vụ giao hàng, bấm ... → Thất bại, chọn lý do (VD: TỪ CHỐI NHẬN HÀNG), chọn giải pháp Chuyển hoàn cho người gửi, nhập mô tả và bấm Gửi.",
+          steps: [
+            "Tab Công việc: [1] Chọn mục Giao hàng → Tìm đơn hàng (VD: CP630005060VN) → [2] Bấm Bắt đầu (chọn Có xác nhận).",
+            "Trong màn hình CHI TIẾT NHIỆM VỤ: Bấm nút ... ở góc dưới trái → [1] Chọn Thất bại.",
+            "Màn hình BÁO CÁO NGOẠI LỆ: [1] Chọn Lý do * (VD: TỪ CHỐI NHẬN HÀNG) → [2] Chọn Giải pháp là Chuyển hoàn cho người gửi.",
+            "[1] Nhập Mô tả đăng ký (VD: Từ chối nhận, CH) → [2] Tải lên Hình ảnh bằng chứng (nếu cần) → Bấm nút Gửi.",
+            "Hệ thống lưu báo cáo chuyển hoàn thành công: [1] Trạng thái nhiệm vụ chuyển sang Completed / Sign Failed."
+          ],
+          video: "videos/bt-deliver-return.mp4",
+          images: [
+            { src: "images/bt-deliver-return/01_bat_dau.png",          caption: "Tab Công việc → Giao hàng → Chọn đơn hàng → Bấm Bắt đầu" },
+            { src: "images/bt-deliver-return/02_chon_that_bai.png",    caption: "Chi tiết nhiệm vụ → Bấm nút ... → Chọn Thất bại" },
+            { src: "images/bt-deliver-return/03_ly_do_giai_phap.png",  caption: "Chọn Lý do (Từ chối nhận hàng) và Giải pháp Chuyển hoàn cho người gửi" },
+            { src: "images/bt-deliver-return/04_mo_ta_gui.png",        caption: "Nhập Mô tả đăng ký, tải hình ảnh (nếu cần) → Bấm Gửi" },
+            { src: "images/bt-deliver-return/05_hoan_thanh.png",       caption: "Trạng thái chuyển Completed / Sign Failed (Chuyển hoàn)" }
+          ]
+        },
+        {
+          id: "btp-fail-redirect",
+          group: "Phát không thành công",
+          title: "Phát không thành công (Chuyển tiếp)",
+          system: "FMLM",
+          description: "Trên App FMLM Bưu tá: mở nhiệm vụ giao hàng, bấm ... → Thất bại, chọn lý do (KHÁCH HÀNG YÊU CẦU THAY ĐỔI ĐỊA CHỈ PHÁT), chọn giải pháp Chuyển tiếp sang địa chỉ mới, nhập mô tả địa chỉ/hướng chuyển tiếp mới và bấm Gửi.",
+          steps: [
+            "Tab Công việc: [1] Chọn mục Giao hàng → Tìm đơn hàng (VD: CP630005073VN) → [2] Bấm Bắt đầu (chọn Có xác nhận).",
+            "Trong màn hình CHI TIẾT NHIỆM VỤ: Bấm nút ... ở góc dưới trái → [1] Chọn Thất bại.",
+            "Màn hình BÁO CÁO NGOẠI LỆ: [1] Chọn Lý do * (KHÁCH HÀNG YÊU CẦU THAY ĐỔI ĐỊA CHỈ PHÁT) → [2] Chọn Giải pháp là Chuyển tiếp sang địa chỉ mới.",
+            "[1] Nhập Mô tả đăng ký (ghi rõ địa chỉ/hướng chuyển tiếp mới, VD: Fs ea kar) → [2] Bấm nút Gửi.",
+            "Hệ thống lưu báo cáo chuyển tiếp thành công: [1] Trạng thái nhiệm vụ chuyển sang Completed / Sign Failed."
+          ],
+          video: "videos/bt-deliver-redirect.mp4",
+          images: [
+            { src: "images/bt-deliver-redirect/01_bat_dau.png",         caption: "Tab Công việc → Giao hàng → Chọn đơn hàng → Bấm Bắt đầu" },
+            { src: "images/bt-deliver-redirect/02_chon_that_bai.png",   caption: "Chi tiết nhiệm vụ → Bấm nút ... → Chọn Thất bại" },
+            { src: "images/bt-deliver-redirect/03_ly_do_giai_phap.png", caption: "Chọn Lý do (Thay đổi địa chỉ phát) & Giải pháp Chuyển tiếp sang địa chỉ mới" },
+            { src: "images/bt-deliver-redirect/04_mo_ta_gui.png",       caption: "Nhập Mô tả địa chỉ/hướng chuyển tiếp mới → Bấm Gửi" },
+            { src: "images/bt-deliver-redirect/05_hoan_thanh.png",      caption: "Trạng thái chuyển Completed / Sign Failed (Chuyển tiếp)" }
           ]
         }
       ]
