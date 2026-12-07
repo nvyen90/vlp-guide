@@ -486,6 +486,18 @@ const SHARED_TASKS = {
       { src: "images/ktc1-handover-vehicle/04_xac_nhan_xe_day.png", caption: "Kiểm tra thông tin chuyến → Bấm Xác nhận xe đầy, in phiếu bàn giao" },
       { src: "images/ktc1-handover-vehicle/05_hoan_thanh.png",      caption: "Xác nhận xe đầy hoàn thành (In lại phiếu hoặc Bắt đầu nhiệm vụ mới)" }
     ]
+  },
+  scsStageWaiting: {
+    id: "scs-stage-waiting",
+    group: "Khai thác",
+    title: "Đưa hàng vào vị trí chờ giao",
+    system: "SCS",
+    description: "Quét mã túi (với hàng đóng túi) hoặc mã vận đơn (với kiện đi ngoài) để đưa vào vị trí chờ bàn giao lên xe.",
+    steps: [
+      "Chọn chức năng Đưa hàng vào vị trí trên Bàn làm việc quét (SCS).",
+      "Quét mã túi đối với túi hàng; quét mã vận đơn đối với kiện đi ngoài để đưa vào vị trí chờ giao."
+    ],
+    images: []
   }
 };
 
@@ -516,18 +528,7 @@ window.VLP_GUIDE_DATA = {
         SHARED_TASKS.eomsCreatePartial,
         SHARED_TASKS.eomsImportBulk,
         SHARED_TASKS.scsBagging,
-        {
-          id: "vhx-4",
-          group: "Khai thác",
-          title: "Xếp hàng vào vị trí chờ giao",
-          system: "SCS",
-          description: "Quét mã túi (với hàng đóng túi) hoặc mã vận đơn (với kiện đi ngoài) để đưa vào vị trí chờ bàn giao.",
-          steps: [
-            "Chọn chức năng xếp hàng vào vị trí chờ giao trên SCS.",
-            "Quét mã túi đối với túi hàng; quét mã vận đơn đối với kiện đi ngoài."
-          ],
-          images: []
-        },
+        SHARED_TASKS.scsStageWaiting,
         SHARED_TASKS.tmsAdhocDispatch,
         {
           id: "vhx-6",
@@ -568,7 +569,8 @@ window.VLP_GUIDE_DATA = {
         SHARED_TASKS.eomsCreateLot,
         SHARED_TASKS.eomsCreatePartial,
         SHARED_TASKS.eomsImportBulk,
-        SHARED_TASKS.scsBagging
+        SHARED_TASKS.scsBagging,
+        SHARED_TASKS.scsStageWaiting
       ]
     },
 
@@ -793,6 +795,7 @@ window.VLP_GUIDE_DATA = {
         },
         SHARED_TASKS.bcvhAuditBag,
         SHARED_TASKS.scsBagging,
+        SHARED_TASKS.scsStageWaiting,
         SHARED_TASKS.bcvhCreateVcc2Trip,
         {
           id: "bcvh-7",
@@ -844,6 +847,7 @@ window.VLP_GUIDE_DATA = {
         SHARED_TASKS.ktc1ReceiveVcc2,
         SHARED_TASKS.bcvhAuditBag,
         SHARED_TASKS.ktc1Bagging,
+        SHARED_TASKS.scsStageWaiting,
         SHARED_TASKS.ktc1AdhocTrip,
         SHARED_TASKS.ktc1HandoverVehicle
       ]
@@ -872,6 +876,7 @@ window.VLP_GUIDE_DATA = {
         SHARED_TASKS.ktc1ReceiveVcc2,
         SHARED_TASKS.bcvhAuditBag,
         SHARED_TASKS.ktc1Bagging,
+        SHARED_TASKS.scsStageWaiting,
         SHARED_TASKS.ktc1AdhocTrip,
         SHARED_TASKS.ktc1HandoverVehicle
       ]
