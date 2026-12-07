@@ -198,7 +198,7 @@ const SHARED_TASKS = {
   },
   driverVcc3Tms: {
     id: "driver-vcc3-tms",
-    title: "Đến điểm, rời điểm, xác nhận bàn giao",
+    title: "Đến điểm, giao nhận, rời điểm",
     system: "TMS",
     description: "Toàn bộ quy trình lái xe VCC3 trên App TMS: Bắt đầu chuyến, bỏ qua điểm không ghé (nếu có), Điểm danh (Check-in) tại VHX, xác nhận bàn giao & chụp ảnh niêm phong, Xuất bến, đến BCVH Điểm danh, thực hiện Vào bến → Ký → Rời bến và Xuất bến.",
     steps: [
@@ -280,7 +280,7 @@ const SHARED_TASKS = {
   ktc1ReceiveVcc2: {
     id: "ktc1-receive-vcc2",
     group: "Nhận hàng từ vận chuyển",
-    title: "Nhận hàng nhập kho từ xe VCC2",
+    title: "Nhận hàng từ xe VCC2",
     system: "SCS",
     description: "Trên Bàn làm việc quét (SCS) tại KTC1: chọn Nhập kho, quét số Trip / chọn phiếu chờ nhận từ xe VCC2, quét từng kiện/túi đến 100% và bấm Hoàn tất phiếu nhập kho.",
     steps: [
@@ -301,7 +301,7 @@ const SHARED_TASKS = {
   },
   driverVcc2Tms: {
     id: "driver-vcc2-tms",
-    title: "Đến điểm, rời điểm, xác nhận bàn giao",
+    title: "Đến điểm, giao nhận, rời điểm",
     system: "TMS",
     description: "Quy trình lái xe VCC2 trên App TMS: Bắt đầu chuyến (BCVH → KTC1), Điểm danh tại BCVH, xác nhận bàn giao & chụp ảnh niêm phong, Xuất bến, đến KTC1 Điểm danh, Vào bến → Ký → Rời bến và Xuất bến.",
     steps: [
@@ -416,7 +416,7 @@ const SHARED_TASKS = {
   ktc1Bagging: {
     id: "ktc1-bagging",
     group: "Khai thác",
-    title: "Đóng túi nhiều cấp tại KTC1",
+    title: "Đóng bưu gửi vào túi",
     system: "SCS",
     description: "Trên Bàn làm việc quét (SCS) tại KTC1: chọn Đóng túi nhiều cấp, thiết lập bàn chia túi & quy cách bao tải, quét mã kiện phân vào các ô hướng đi, đóng từng bao, in nhãn túi và bấm Kết thúc tác vụ phân loại.",
     steps: [
@@ -440,7 +440,7 @@ const SHARED_TASKS = {
   ktc1AdhocTrip: {
     id: "ktc1-adhoc-trip",
     group: "Giao hàng cho vận chuyển",
-    title: "Tạo chuyến xe đột xuất / tăng cường tại KTC1",
+    title: "Tạo chuyến VCC2 tăng cường",
     system: "TMS",
     description: "Trên TMS tại KTC1: vào Điều phối vận tải → Điều phối chuyến Bưu chính, bấm Tạo chuyến tăng cường, chọn phương thức, nhà vận chuyển, phòng ban, loại xe, tuyến đường, thời gian khởi hành, gán biển số xe & tài xế rồi bấm Xác nhận phát lệnh.",
     steps: [
@@ -468,7 +468,7 @@ const SHARED_TASKS = {
   ktc1HandoverVehicle: {
     id: "ktc1-handover-vehicle",
     group: "Giao hàng cho vận chuyển",
-    title: "Giao túi/kiện lên xe & Xác nhận xe đầy tại KTC1",
+    title: "Giao túi/kiện cho xe VCC2",
     system: "SCS",
     description: "Trên Bàn làm việc quét (SCS) tại KTC1: vào Xuất kho → Chất xếp, chọn vận đơn chuyến xe đã đăng ký, quét mã túi lớn / kiện hàng lên xe, bấm Xe đầy và xác nhận in phiếu bàn giao.",
     steps: [
@@ -599,7 +599,7 @@ window.VLP_GUIDE_DATA = {
     "bt-thugom": {
       id: "bt-thugom",
       label: "Bưu tá thu gom",
-      fullName: "Bưu tá thu gom (FMLM App)",
+      fullName: "Bưu tá thu gom (Postman App)",
       type: "rect",
       systems: ["FMLM"],
       summary: "Nhận tin thu gom trên app FMLM, thực hiện gom đơn có số hiệu hoặc không có số hiệu và mang hàng về BCVH.",
@@ -607,7 +607,7 @@ window.VLP_GUIDE_DATA = {
         {
           id: "bttg-1",
           group: "Thu gom đơn có số hiệu",
-          title: "Thu gom đối với KH nhập App / API",
+          title: "Thu gom đối với KH nhập App",
           system: "FMLM",
           description: "Trên App FMLM Bưu tá: vào Công việc → Lấy hàng, bấm Bắt đầu nhiệm vụ có đơn hàng, thực hiện Thanh toán cước (VietQR / Tiền mặt), Quét mã vận đơn (hoặc bấm ... → Thất bại để Báo cáo ngoại lệ) và hoàn tất nhiệm vụ.",
           steps: [
@@ -633,7 +633,7 @@ window.VLP_GUIDE_DATA = {
         {
           id: "bttg-4",
           group: "Thu gom đơn không có số hiệu",
-          title: "Thu gom đối với KH không nhập App / API",
+          title: "Thu gom đối với KH không nhập App",
           system: "FMLM",
           description: "Trên App FMLM Bưu tá: mở nhiệm vụ lấy hàng không có đơn hàng, bấm Xác nhận tất cả, nhập số lượng bưu gửi thực tế, tên người ký, lấy chữ ký điện tử, chụp ảnh người gửi/hàng và bấm Xác nhận.",
           steps: [
@@ -668,7 +668,7 @@ window.VLP_GUIDE_DATA = {
         },
         {
           id: "bttg-self-create",
-          title: "Tự lên đơn đối với tin thu gom KH không nhập App / API",
+          title: "Tự lên đơn đối với tin thu gom KH không nhập App",
           system: "FMLM",
           description: "Bưu tá tự tạo đơn hàng và in vận đơn trực tiếp trên App FMLM đối với tin thu gom không có đơn hàng.",
           steps: [],
@@ -704,7 +704,7 @@ window.VLP_GUIDE_DATA = {
         {
           id: "bcvh-dispatch-pickup",
           group: "Điều tin thu gom",
-          title: "Điều tin thu gom đối với KH nhập App / API",
+          title: "Điều tin thu gom đối với KH nhập App",
           system: "FMLM",
           description: "Vào FMLM → Quản lý nhiệm vụ, lọc các nhiệm vụ Chưa phân công, bấm Phân công lại, chọn Nhân viên giao hàng mới, thời gian bắt đầu dự kiến, lý do và xác nhận Đồng ý.",
           steps: [
@@ -730,7 +730,7 @@ window.VLP_GUIDE_DATA = {
         {
           id: "bcvh-pickup-no-order",
           group: "Điều tin thu gom",
-          title: "Điều tin thu gom đối với KH không nhập App / API",
+          title: "Điều tin thu gom đối với KH không nhập App",
           system: "FMLM",
           description: "Tạo thủ công nhiệm vụ thu gom không có vận đơn (No Waybill) trên FMLM cho khách hàng không lên đơn trên app, nhập thông tin & vị trí khách hàng, gán bưu tá thu gom và bấm Submit.",
           steps: [
@@ -754,7 +754,7 @@ window.VLP_GUIDE_DATA = {
         {
           id: "bcvh-pickup-scheduled",
           group: "Điều tin thu gom",
-          title: "Lập lịch thu gom đối với KH không nhập App / API",
+          title: "Lập lịch thu gom đối với KH không nhập App",
           system: "FMLM",
           description: "Thiết lập quy tắc thu gom định kỳ (Recurring) theo khách hàng lớn trên FMLM → Quản lý tần suất bưu tá, cấu hình lịch tuần & khung giờ thu gom và bấm Gửi.",
           steps: [
@@ -794,7 +794,7 @@ window.VLP_GUIDE_DATA = {
         {
           id: "bcvh-confirm-no-order-qty",
           group: "Nhận hàng thu gom",
-          title: "Xác nhận số lượng đối với tin thu gom KH không nhập App / API",
+          title: "Xác nhận số lượng đối với tin thu gom KH không nhập App",
           system: "FMLM",
           description: "Trên FMLM: vào Tồn kho bưu cục → Bưu tá hoàn trả, mở nhiệm vụ thu gom không có đơn hàng, bấm vào cột Số lượng bưu cục thực nhận, nhập số lượng thực tế và bấm Đồng ý.",
           steps: [
@@ -934,7 +934,7 @@ window.VLP_GUIDE_DATA = {
       tasks: [
         {
           id: "driver-vcc2-ktc1-bcvh",
-          title: "Đến điểm, rời điểm, xác nhận bàn giao",
+          title: "Đến điểm, giao nhận, rời điểm",
           system: "TMS",
           description: "Quy trình lái xe VCC2 trên App TMS: Bắt đầu chuyến (KTC1 Đắk Lắk → các BCVH trên tuyến), Điểm danh, Xác nhận bàn giao & tải ảnh niêm phong, Xuất bến qua từng điểm dừng đến điểm đích.",
           steps: [
@@ -972,7 +972,7 @@ window.VLP_GUIDE_DATA = {
       tasks: [
         {
           id: "driver-vcc2-ktc1-py-bcvh",
-          title: "Đến điểm, rời điểm, xác nhận bàn giao",
+          title: "Đến điểm, giao nhận, rời điểm",
           system: "TMS",
           description: "Quy trình lái xe VCC2 trên App TMS: Bắt đầu chuyến (KTC1 → các BCVH trên tuyến), Điểm danh, Xác nhận bàn giao & tải ảnh niêm phong, Xuất bến qua từng điểm dừng đến điểm đích.",
           steps: [
@@ -1031,7 +1031,7 @@ window.VLP_GUIDE_DATA = {
     "bt-phat": {
       id: "bt-phat",
       label: "Bưu tá phát",
-      fullName: "Bưu tá phát hàng (FMLM App)",
+      fullName: "Bưu tá phát hàng (Postman App)",
       type: "rect",
       systems: ["FMLM"],
       summary: "Tác nghiệp phát hàng trên App FMLM Bưu tá.",
