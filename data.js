@@ -585,7 +585,7 @@ window.VLP_GUIDE_DATA = {
         {
           id: "bttg-1",
           group: "Thu gom đơn có số hiệu",
-          title: "Gom tin có đơn hàng",
+          title: "Thu gom đối với KH nhập App / API",
           system: "FMLM",
           description: "Trên App FMLM Bưu tá: vào Công việc → Lấy hàng, bấm Bắt đầu nhiệm vụ có đơn hàng, thực hiện Thanh toán cước (VietQR / Tiền mặt), Quét mã vận đơn (hoặc bấm ... → Thất bại để Báo cáo ngoại lệ) và hoàn tất nhiệm vụ.",
           steps: [
@@ -611,7 +611,7 @@ window.VLP_GUIDE_DATA = {
         {
           id: "bttg-4",
           group: "Thu gom đơn không có số hiệu",
-          title: "Gom tin không có đơn hàng",
+          title: "Thu gom đối với KH không nhập App / API",
           system: "FMLM",
           description: "Trên App FMLM Bưu tá: mở nhiệm vụ lấy hàng không có đơn hàng, bấm Xác nhận tất cả, nhập số lượng bưu gửi thực tế, tên người ký, lấy chữ ký điện tử, chụp ảnh người gửi/hàng và bấm Xác nhận.",
           steps: [
@@ -635,6 +635,22 @@ window.VLP_GUIDE_DATA = {
             { src: "images/bt-pickup-no-order-qty/07_xac_nhan.png",        caption: "Kiểm tra đủ chữ ký và ảnh người gửi → Bấm nút Xác nhận" },
             { src: "images/bt-pickup-no-order-qty/08_hoan_thanh.png",      caption: "Trạng thái nhiệm vụ chuyển sang Completed" }
           ]
+        },
+        {
+          id: "bttg-express-local",
+          title: "Thu gom & phát đơn nội hạt (dịch vụ siêu tốc)",
+          system: "FMLM",
+          description: "Quy trình bưu tá thu gom và phát trực tiếp đơn nội hạt dịch vụ siêu tốc trên App FMLM.",
+          steps: [],
+          images: []
+        },
+        {
+          id: "bttg-self-create",
+          title: "Tự lên đơn đối với tin thu gom KH không nhập App / API",
+          system: "FMLM",
+          description: "Bưu tá tự tạo đơn hàng và in vận đơn trực tiếp trên App FMLM đối với tin thu gom không có đơn hàng.",
+          steps: [],
+          images: []
         }
       ]
     },
