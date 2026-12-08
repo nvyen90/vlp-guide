@@ -151,6 +151,38 @@ const SHARED_TASKS = {
       { src: "images/eoms-create-partial/17_thao_tac_bien_lai.png",    caption: "Tích chọn giao dịch (Paid) → Bấm nút In → Chọn mẫu Receipt Landscape & Xem trước / Gửi" }
     ]
   },
+  eomsCreateInstant: {
+    id: "eoms-create-instant",
+    group: "Chấp nhận",
+    title: "Tạo đơn tức thì (gom & phát ngay nội hạt)",
+    system: "EOMS",
+    description: "Tạo đơn Giao hàng tức thì (Instant Delivery — gom & phát ngay nội hạt) trên EOMS, nhập thông tin người gửi/nhận trên bản đồ, khai báo kiện hàng, tra cứu sản phẩm Instant Delivery, chọn dịch vụ GTGT (COD) và lưu đơn (dùng chung cho VHX, GDTT & BCVH).",
+    steps: [
+      "Chọn phân hệ EOMS → [1] Tại menu bên trái chọn Giao hàng tức thì → [2] Bấm nút Thêm mới.",
+      "Mục Người gửi: [1] Nhập Tên, Số điện thoại, Số CCCD/Số hộ chiếu → [2] Bấm Edit tại mục Địa chỉ chi tiết để chọn vị trí lấy hàng trên bản đồ.",
+      "Cửa sổ Pick a location (Địa chỉ người gửi): [1] Nhập địa chỉ cần tìm và chọn vị trí gợi ý chính xác → [2] Bấm Đồng ý.",
+      "Mục Người nhận: [1] Nhập Tên, Số điện thoại → [2] Bấm Edit tại mục Địa chỉ chi tiết để chọn vị trí phát hàng trên bản đồ.",
+      "Cửa sổ Pick a location (Địa chỉ người nhận): [1] Nhập địa chỉ cần tìm và chọn vị trí gợi ý chính xác → [2] Bấm Đồng ý.",
+      "Mục Kiện hàng & Mặt hàng: Bấm Thêm kiện hàng → [1] Nhập Trọng lượng (g), kích thước Chiều dài / Chiều rộng / Chiều cao (cm) và Mô tả hàng hóa.",
+      "Tại mục Sản phẩm dịch vụ: [1] Bấm nút Tra cứu để hệ thống tính cước và hiển thị sản phẩm Instant Delivery.",
+      "Nếu có dịch vụ GTGT (VD: COD): Bấm Dịch vụ GTGT → [1] Chọn dịch vụ GTGT (Phát hàng thu tiền COD) & nhập số tiền thu hộ → [2] Bấm Xác nhận.",
+      "Kiểm tra sản phẩm Instant Delivery và bảng Số tiền đơn hàng → [1] Bấm nút Lưu ở góc dưới phải để tạo đơn.",
+      "Đơn hàng tức thì mới tạo hiển thị trên danh sách Giao hàng tức thì: [1] Kiểm tra đơn mới tạo và thao tác Thanh toán / In vận đơn tại cột Thao tác (tương tự đơn lẻ)."
+    ],
+    video: "videos/eoms-create-instant.mp4",
+    images: [
+      { src: "images/eoms-create-instant/01_menu_them_moi.png",   caption: "Chọn EOMS → Menu trái Giao hàng tức thì → Bấm nút Thêm mới" },
+      { src: "images/eoms-create-instant/02_nguoi_gui.png",       caption: "Người gửi: Nhập Tên, SĐT, CCCD → Bấm Edit để nhập địa chỉ lấy hàng" },
+      { src: "images/eoms-create-instant/03_map_nguoi_gui.png",   caption: "Chọn địa chỉ người gửi trên bản đồ Pick a location → Bấm Đồng ý" },
+      { src: "images/eoms-create-instant/04_nguoi_nhan.png",      caption: "Người nhận: Nhập Tên, SĐT → Bấm Edit để nhập địa chỉ phát hàng" },
+      { src: "images/eoms-create-instant/05_map_nguoi_nhan.png",  caption: "Chọn địa chỉ người nhận trên bản đồ Pick a location → Bấm Đồng ý" },
+      { src: "images/eoms-create-instant/06_kien_hang.png",       caption: "Nhập Trọng lượng (g), Dài/Rộng/Cao (cm) và Mô tả hàng hóa" },
+      { src: "images/eoms-create-instant/07_tra_cuu_dich_vu.png", caption: "Mục Sản phẩm dịch vụ: Bấm Tra cứu để lấy sản phẩm Instant Delivery" },
+      { src: "images/eoms-create-instant/08_dich_vu_gtgt.png",    caption: "Chọn Dịch vụ GTGT (Phát hàng thu tiền COD) & nhập số tiền → Xác nhận" },
+      { src: "images/eoms-create-instant/09_luu_don.png",         caption: "Kiểm tra Số tiền đơn hàng → Bấm nút Lưu để tạo đơn tức thì" },
+      { src: "images/eoms-create-instant/10_ds_don_moi.png",      caption: "Đơn hàng tức thì mới tạo hiển thị trên danh sách (Thanh toán / In vận đơn)" }
+    ]
+  },
   eomsImportBulk: {
     id: "eoms-import-bulk",
     group: "Chấp nhận",
@@ -544,6 +576,7 @@ window.VLP_GUIDE_DATA = {
         SHARED_TASKS.eomsCreateSingle,
         SHARED_TASKS.eomsCreateLot,
         SHARED_TASKS.eomsCreatePartial,
+        SHARED_TASKS.eomsCreateInstant,
         SHARED_TASKS.eomsImportBulk,
         SHARED_TASKS.scsBagging,
         SHARED_TASKS.scsStageWaiting,
@@ -588,6 +621,7 @@ window.VLP_GUIDE_DATA = {
         SHARED_TASKS.eomsCreateSingle,
         SHARED_TASKS.eomsCreateLot,
         SHARED_TASKS.eomsCreatePartial,
+        SHARED_TASKS.eomsCreateInstant,
         SHARED_TASKS.eomsImportBulk,
         SHARED_TASKS.scsBagging,
         SHARED_TASKS.scsStageWaiting,
@@ -732,6 +766,7 @@ window.VLP_GUIDE_DATA = {
         SHARED_TASKS.eomsCreateSingle,
         SHARED_TASKS.eomsCreateLot,
         SHARED_TASKS.eomsCreatePartial,
+        SHARED_TASKS.eomsCreateInstant,
         SHARED_TASKS.eomsImportBulk,
         {
           id: "bcvh-dispatch-pickup",
