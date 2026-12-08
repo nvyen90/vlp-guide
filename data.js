@@ -734,11 +734,38 @@ window.VLP_GUIDE_DATA = {
         },
         {
           id: "bttg-express-local",
-          title: "Thu gom & phát đơn nội hạt (dịch vụ siêu tốc)",
+          title: "Thu gom & phát đơn nội hạt (đơn tức thì)",
           system: "Postman App",
-          description: "Quy trình bưu tá thu gom và phát trực tiếp đơn nội hạt dịch vụ siêu tốc trên Postman App.",
-          steps: [],
-          images: []
+          description: "Quy trình bưu tá thu gom & phát ngay đơn nội hạt (đơn tức thì) trên Postman App: Chấp nhận → Bắt đầu lấy hàng → Cân đo lại khối lượng/kích thước → Thu tiền cước → Ký & chụp ảnh lấy hàng → Bắt đầu giao hàng → Ký & chụp ảnh phát hàng hoàn tất.",
+          steps: [
+            "Mở Postman App → Tab Công việc: Tìm nhiệm vụ gom & phát đơn tức thì (hiển thị cả điểm Lấy hàng & Giao hàng, VD: CP630008035VN) → [1] Bấm Chấp nhận.",
+            "Trên màn hình CHI TIẾT NHIỆM VỤ (Accepted): [1] Bấm nút Bắt đầu lấy hàng.",
+            "Khi đến điểm lấy hàng (In Progress): [1] Bấm vào Mã đơn hàng (VD: VNPE261208000000216) để vào chi tiết đơn kiểm tra/cân đo lại khối lượng & kích thước thực tế (sau đó quay lại bấm [2] Thanh toán).",
+            "Vào mục Bưu kiện & Hàng hóa: [1] Cân đo lại Trọng lượng kiểm tra (g) và kích thước Dài / Rộng / Cao (cm) thực tế (VD: 2.000g → 3.000g, Cao 15cm → 20cm) → [2] Bấm Xác nhận.",
+            "Quay lại CHI TIẾT ĐƠN HÀNG: [1] Kiểm tra Tổng tiền cước tự động tính lại theo khối lượng/kích thước mới (49.000 đ → 65.000 đ) → [2] Bấm Xác nhận.",
+            "Quay lại CHI TIẾT NHIỆM VỤ → Bấm Thanh toán → Trên màn hình THANH TOÁN ONLINE (65.000 đ): [1] Chọn QR Ebanking (VietQR) hoặc [2] chọn Tiền mặt → Bấm Xác nhận thanh toán → Chọn Có.",
+            "Sau khi thu tiền cước thành công: [1] Bấm Xác nhận (hoặc Xác nhận lấy hàng) để lấy chữ ký và ảnh bàn giao từ người gửi.",
+            "Trên màn hình XÁC NHẬN LẤY HÀNG: Cho người gửi ký Biên nhận (Chạm để ký → Xác nhận) và chụp ảnh hàng tại Sender Photo * → [1] Kiểm tra đủ chữ ký & ảnh rồi bấm Xác nhận.",
+            "Đơn hàng chuyển sang trạng thái In Transit: [1] Bấm nút Bắt đầu giao hàng để di chuyển đến địa chỉ người nhận.",
+            "Khi đến địa chỉ người nhận: [1] Bấm nút Ký (hoặc Xác nhận giao hàng) để thực hiện bàn giao phát hàng.",
+            "Trên màn hình KÝ TRỰC TIẾP: Cho người nhận ký Biên nhận (Chạm để ký → Xác nhận) và chụp ảnh giao hàng tại Receiver Photo * → [1] Kiểm tra đủ chữ ký & ảnh rồi bấm Xác nhận.",
+            "Hoàn tất thu gom & phát đơn tức thì: [1] Trạng thái nhiệm vụ chuyển sang Completed → [2] Đơn hàng cập nhật Signed."
+          ],
+          video: "videos/bt-pickup-instant.mp4",
+          images: [
+            { src: "images/bt-pickup-instant/01_chap_nhan.png",         caption: "Tab Công việc → Chọn nhiệm vụ gom & phát đơn tức thì → Bấm Chấp nhận" },
+            { src: "images/bt-pickup-instant/02_bat_dau_lay_hang.png",  caption: "Màn hình Chi tiết nhiệm vụ (Accepted) → Bấm Bắt đầu lấy hàng" },
+            { src: "images/bt-pickup-instant/03_mo_chi_tiet_don.png",   caption: "Bấm vào Mã đơn hàng để cân đo lại khối lượng/kích thước (sau đó bấm Thanh toán)" },
+            { src: "images/bt-pickup-instant/04_can_do_lai.png",        caption: "Bưu kiện & Hàng hóa: Cân đo lại Trọng lượng kiểm tra & Dài/Rộng/Cao → Bấm Xác nhận" },
+            { src: "images/bt-pickup-instant/05_xac_nhan_cuoc_moi.png", caption: "Kiểm tra Tổng tiền cước tính lại theo khối lượng mới (65.000 đ) → Bấm Xác nhận" },
+            { src: "images/bt-pickup-instant/06_thu_tien_cuoc.png",     caption: "Thu tiền cước: Chọn QR Ebanking (VietQR) hoặc Tiền mặt → Xác nhận thanh toán" },
+            { src: "images/bt-pickup-instant/07_xac_nhan_lay_hang.png", caption: "Sau khi thanh toán thành công → Bấm Xác nhận (hoặc Xác nhận lấy hàng)" },
+            { src: "images/bt-pickup-instant/08_ky_anh_lay_hang.png",   caption: "Xác nhận lấy hàng: Lấy chữ ký người gửi & ảnh Sender Photo → Bấm Xác nhận" },
+            { src: "images/bt-pickup-instant/09_bat_dau_giao_hang.png", caption: "Đơn chuyển In Transit → Bấm Bắt đầu giao hàng sang địa chỉ người nhận" },
+            { src: "images/bt-pickup-instant/10_ky_giao_hang.png",      caption: "Đến địa chỉ người nhận → Bấm nút Ký (hoặc Xác nhận giao hàng)" },
+            { src: "images/bt-pickup-instant/11_ky_anh_phat_hang.png",  caption: "Ký trực tiếp: Lấy chữ ký người nhận & ảnh Receiver Photo → Bấm Xác nhận" },
+            { src: "images/bt-pickup-instant/12_hoan_thanh.png",        caption: "Trạng thái chuyển Completed / Signed — Hoàn tất gom & phát đơn tức thì" }
+          ]
         }
       ]
     },
