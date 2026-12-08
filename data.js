@@ -1109,25 +1109,29 @@ window.VLP_GUIDE_DATA = {
           group: "Phát thành công",
           title: "Phát đồng kiểm",
           system: "Postman App",
-          description: "Quy trình bưu tá thực hiện phát hàng đồng kiểm số lượng bưu gửi trên Postman App: xác nhận đồng kiểm, ký Biên bản giao nhận PDF, ký Biên nhận trên ứng dụng, chụp ảnh giao hàng và bấm Xác nhận.",
+          description: "Quy trình bưu tá thực hiện phát hàng đồng kiểm số lượng bưu gửi trên Postman App: mở nhiệm vụ, đối chiếu danh sách hàng hóa đồng kiểm, xác nhận đồng kiểm, ký Biên bản giao nhận PDF, ký Biên nhận trên ứng dụng, chụp ảnh giao hàng và bấm Xác nhận.",
           steps: [
-            "Trong màn hình CHI TIẾT NHIỆM VỤ: [1] Kiểm tra Yêu cầu VAS (Đồng kiểm số lượng bưu gửi) & danh sách kiện hàng → [2] Bấm nút Ký (chọn Self Sign).",
-            "Trên màn hình KÝ TRỰC TIẾP (mục Đồng kiểm số lượng bưu gửi): [1] Bấm Xác nhận tại mục Required confirmation → [2] Bấm Ký tên để mở Biên bản giao nhận PDF.",
-            "Trên màn hình KÝ PDF (BIÊN BẢN GIAO NHẬN): Kiểm tra thông tin hàng hóa đồng kiểm → [1] Bấm Ký tên ở dưới cùng (cho khách hàng ký và bấm Xác nhận).",
+            "Mở Postman App → Tab Công việc: [1] Chọn mục Giao hàng → Tìm đơn hàng đồng kiểm (VD: CP630007012VN) → [2] Bấm Bắt đầu (chọn Có xác nhận).",
+            "Trong màn hình CHI TIẾT NHIỆM VỤ: [1] Kiểm tra Yêu cầu VAS (Đồng kiểm số lượng bưu gửi) & danh sách kiện hàng (có thể bấm vào Mã đơn hàng để xem chi tiết số lượng từng mặt hàng) → [2] Bấm nút Ký (chọn Self Sign).",
+            "Khi xem chi tiết đơn hàng → Bưu kiện & Hàng hóa: [1] Đối chiếu danh sách mặt hàng cần đồng kiểm (VD: Hàng hóa 1: Sách, Hàng hóa 2: Tạp chí — bấm từng dòng để kiểm tra số lượng cụ thể).",
+            "Trên màn hình KÝ TRỰC TIẾP (mục Đồng kiểm số lượng bưu gửi): [1] Bấm Xác nhận tại mục Required confirmation during delivery → [2] Bấm Ký tên để mở Biên bản giao nhận PDF.",
+            "Trên màn hình KÝ PDF (BIÊN BẢN GIAO NHẬN): Kiểm tra bảng số lượng hàng hóa đồng kiểm → [1] Bấm Ký tên ở dưới cùng (cho khách hàng ký và bấm Xác nhận).",
             "Xem lại chữ ký đã gắn lên BIÊN BẢN GIAO NHẬN → [1] Bấm Xác nhận (mục Đồng kiểm chuyển sang Đã xử lý).",
-            "Kéo xuống dưới: [1] Tại mục Biên nhận bấm Chạm để ký (lấy chữ ký nhận hàng trên app) → [2] Tại mục Receiver Photo * bấm + Tải lên chụp ảnh giao hàng.",
+            "Kéo xuống dưới: [1] Tại mục Biên nhận bấm Chạm để ký (lấy chữ ký nhận hàng trên app) → [2] Tại mục Receiver Photo * bấm + Tải lên chụp/chọn ảnh giao hàng.",
             "Kiểm tra đã đủ chữ ký Biên bản đồng kiểm, chữ ký Biên nhận và ảnh giao hàng → [1] Bấm nút Xác nhận ở dưới cùng.",
-            "Hoàn tất phát đồng kiểm: [1] Trạng thái nhiệm vụ chuyển sang Completed / Signed (các kiện đồng kiểm đều tích xanh)."
+            "Hoàn tất phát đồng kiểm: [1] Trạng thái nhiệm vụ chuyển sang Completed → [2] Đơn hàng cập nhật Signed và các kiện đồng kiểm đều tích xanh."
           ],
           video: "videos/bt-deliver-inspect.mp4",
           images: [
-            { src: "images/bt-deliver-inspect/01_chi_tiet.png",          caption: "Kiểm tra Yêu cầu VAS (Đồng kiểm) & danh sách kiện → Bấm Ký → Self Sign" },
-            { src: "images/bt-deliver-inspect/02_xac_nhan_ky_pdf.png",   caption: "Bấm Xác nhận đồng kiểm → Bấm Ký tên mở Biên bản giao nhận PDF" },
-            { src: "images/bt-deliver-inspect/03_ky_bien_ban_pdf.png",   caption: "Kiểm tra Biên bản giao nhận đồng kiểm → Bấm Ký tên ở dưới cùng" },
-            { src: "images/bt-deliver-inspect/04_xac_nhan_pdf.png",      caption: "Kiểm tra chữ ký trên Biên bản giao nhận PDF → Bấm Xác nhận" },
-            { src: "images/bt-deliver-inspect/05_ky_bien_nhan_anh.png",  caption: "Bấm Chạm để ký (Biên nhận) và + Tải lên (Ảnh giao hàng)" },
-            { src: "images/bt-deliver-inspect/06_xac_nhan_hoan_tat.png", caption: "Kiểm tra đủ chữ ký & ảnh giao hàng → Bấm nút Xác nhận" },
-            { src: "images/bt-deliver-inspect/07_hoan_thanh.png",        caption: "Trạng thái chuyển Completed / Signed — Hoàn tất phát đồng kiểm" }
+            { src: "images/bt-deliver-inspect/01_bat_dau.png",           caption: "Tab Công việc → Giao hàng → Chọn đơn hàng đồng kiểm → Bấm Bắt đầu" },
+            { src: "images/bt-deliver-inspect/02_chi_tiet.png",          caption: "Kiểm tra Yêu cầu VAS (Đồng kiểm) & danh sách kiện → Bấm Ký → Self Sign" },
+            { src: "images/bt-deliver-inspect/03_xem_hang_hoa.png",      caption: "Đối chiếu chi tiết các mặt hàng cần đồng kiểm trong mục Bưu kiện & Hàng hóa" },
+            { src: "images/bt-deliver-inspect/04_xac_nhan_ky_pdf.png",   caption: "Bấm Xác nhận đồng kiểm → Bấm Ký tên mở Biên bản giao nhận PDF" },
+            { src: "images/bt-deliver-inspect/05_ky_bien_ban_pdf.png",   caption: "Kiểm tra Biên bản giao nhận đồng kiểm → Bấm Ký tên ở dưới cùng" },
+            { src: "images/bt-deliver-inspect/06_xac_nhan_pdf.png",      caption: "Kiểm tra chữ ký trên Biên bản giao nhận PDF → Bấm Xác nhận" },
+            { src: "images/bt-deliver-inspect/07_ky_bien_nhan_anh.png",  caption: "Bấm Chạm để ký (Biên nhận) và + Tải lên (Ảnh giao hàng)" },
+            { src: "images/bt-deliver-inspect/08_xac_nhan_hoan_tat.png", caption: "Kiểm tra đủ chữ ký & ảnh giao hàng → Bấm nút Xác nhận" },
+            { src: "images/bt-deliver-inspect/09_hoan_thanh.png",        caption: "Trạng thái chuyển Completed / Signed — Hoàn tất phát đồng kiểm" }
           ]
         },
         {
