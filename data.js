@@ -609,25 +609,29 @@ window.VLP_GUIDE_DATA = {
           group: "Thu gom đơn có số hiệu",
           title: "Thu gom đối với KH nhập App",
           system: "Postman App",
-          description: "Trên Postman App: vào Công việc → Lấy hàng, bấm Bắt đầu nhiệm vụ có đơn hàng, thực hiện Thanh toán cước (VietQR / Tiền mặt), Quét mã vận đơn (hoặc bấm ... → Thất bại để Báo cáo ngoại lệ) và hoàn tất nhiệm vụ.",
+          description: "Trên Postman App: Bắt đầu nhiệm vụ lấy hàng → In vận đơn (nếu KH chưa in) → Quét số hiệu đối kiểm → Cho KH ký giao → Chụp hình giao nhận và bấm Xác nhận hoàn tất.",
           steps: [
-            "Mở Postman App → Tab Công việc: [1] Chọn mục Lấy hàng → Tìm nhiệm vụ có Mã vận đơn (VD: CP630004055VN) → [2] Bấm Bắt đầu (chọn Có xác nhận).",
-            "Tại màn hình CHI TIẾT NHIỆM VỤ: [1] Bấm Thanh toán (thu cước đơn hàng nếu có), [2] Bấm Quét để quét mã vận đơn thu gom, hoặc [3] Bấm nút ... (nếu cần báo cáo Thất bại / Ngoại lệ).",
-            "Màn hình THANH TOÁN ONLINE: Chọn phương thức thanh toán [1] QR Ebanking (VietQR) hoặc [2] Tiền mặt.",
-            "Màn hình XÁC NHẬN GIAO DỊCH: Kiểm tra Mã đơn hàng, Số tiền thanh toán → [1] Bấm Xác nhận thanh toán.",
-            "Trong hộp thoại XÁC NHẬN THANH TOÁN: [1] Bấm Có để hoàn tất (hệ thống báo Thanh toán thành công).",
-            "Trường hợp không thu gom được (bấm ... → Thất bại → BÁO CÁO NGOẠI LỆ): [1] Chọn Lý do * (VD: HÀNG CHƯA CHUẨN BỊ XONG) → [2] Chọn Giải pháp (VD: Thu gom vào lần sau) → [3] Bấm Gửi.",
-            "Hoàn tất thao tác: [1] Trạng thái nhiệm vụ chuyển sang Completed."
+            "Mở Postman App → Tab Công việc: [1] Chọn mục Lấy hàng → Tìm nhiệm vụ thu gom có đơn hàng (VD: CP630007026VN) → [2] Bấm Bắt đầu (chọn Có xác nhận).",
+            "Trường hợp KH chưa in vận đơn: Bấm nút ... bên trái nút Xác nhận tất cả → [1] Chọn In hàng loạt.",
+            "Trên màn hình IN HÀNG LOẠT: [1] Tích chọn mã vận đơn cần in (hoặc tích Tất cả) → [2] Bấm In vận đơn và chọn máy in để in nhãn dán lên bưu gửi.",
+            "Mở CHI TIẾT NHIỆM VỤ: [1] Bấm Quét để quét số hiệu mã vận đơn đối kiểm bưu gửi → [2] Sau khi quét đối kiểm xong bấm Ký (hoặc Xác nhận tất cả) để lấy chữ ký giao nhận.",
+            "Trên màn hình CONFIRM: [1] Kiểm tra thông tin người ký (Người ký, Quan hệ với người gửi) → [2] Tại mục Biên nhận bấm Chạm để ký để khách hàng ký giao hàng.",
+            "Trên màn hình KÝ: Khách hàng ký trực tiếp trên ứng dụng → [1] Bấm Xác nhận ở góc trên phải.",
+            "Quay lại màn hình CONFIRM (đã có chữ ký): [1] Tại mục Sender Photo * bấm + Tải lên để chụp hình giao nhận bưu gửi (sau đó bấm Xác nhận & Gửi).",
+            "Kiểm tra đã có đủ chữ ký Biên nhận và ảnh giao nhận (Sender Photo) → [1] Bấm nút Xác nhận ở dưới cùng.",
+            "Hoàn tất thu gom: [1] Trạng thái nhiệm vụ chuyển sang Completed → [2] Trạng thái đơn hàng cập nhật Collected."
           ],
           video: "videos/bt-pickup-with-order.mp4",
           images: [
-            { src: "images/bt-pickup-with-order/01_bat_dau.png",      caption: "Vào Công việc → Lấy hàng → Chọn nhiệm vụ có đơn hàng → Bấm Bắt đầu" },
-            { src: "images/bt-pickup-with-order/02_chi_tiet.png",     caption: "Chi tiết nhiệm vụ: Bấm Thanh toán, Quét mã vận đơn hoặc nút ... (Ngoại lệ)" },
-            { src: "images/bt-pickup-with-order/03_chon_pttt.png",    caption: "Chọn phương thức thanh toán: QR Ebanking (VietQR) hoặc Tiền mặt" },
-            { src: "images/bt-pickup-with-order/04_xac_nhan_gd.png",  caption: "Kiểm tra thông tin giao dịch → Bấm Xác nhận thanh toán" },
-            { src: "images/bt-pickup-with-order/05_xac_nhan_tt.png",  caption: "Hộp thoại Xác nhận thanh toán → Bấm Có (Thanh toán thành công)" },
-            { src: "images/bt-pickup-with-order/06_ngoai_le.png",     caption: "Báo cáo ngoại lệ (nếu thất bại): Chọn Lý do & Giải pháp → Bấm Gửi" },
-            { src: "images/bt-pickup-with-order/07_hoan_thanh.png",   caption: "Trạng thái nhiệm vụ chuyển sang Completed" }
+            { src: "images/bt-pickup-with-order/01_bat_dau.png",            caption: "Tab Công việc → Lấy hàng → Chọn nhiệm vụ có đơn hàng → Bấm Bắt đầu" },
+            { src: "images/bt-pickup-with-order/02_chon_in_van_don.png",    caption: "Nếu KH chưa in vận đơn: Bấm nút ... → Chọn In hàng loạt" },
+            { src: "images/bt-pickup-with-order/03_in_van_don.png",         caption: "Tích chọn mã vận đơn cần in → Bấm In vận đơn & chọn máy in" },
+            { src: "images/bt-pickup-with-order/04_quet_va_ky.png",         caption: "Chi tiết nhiệm vụ: Bấm Quét đối kiểm số hiệu → Bấm Ký" },
+            { src: "images/bt-pickup-with-order/05_cham_de_ky.png",         caption: "Kiểm tra Thông tin người ký → Bấm Chạm để ký (Biên nhận)" },
+            { src: "images/bt-pickup-with-order/06_ky_xac_nhan.png",        caption: "Khách hàng ký giao trên ứng dụng → Bấm Xác nhận ở góc trên phải" },
+            { src: "images/bt-pickup-with-order/07_chup_anh_giao_nhan.png", caption: "Tại mục Sender Photo bấm + Tải lên để chụp hình giao nhận" },
+            { src: "images/bt-pickup-with-order/08_xac_nhan_hoan_tat.png",  caption: "Kiểm tra đủ chữ ký và ảnh giao nhận → Bấm nút Xác nhận" },
+            { src: "images/bt-pickup-with-order/09_hoan_thanh.png",         caption: "Nhiệm vụ chuyển Completed & đơn hàng chuyển Collected — Hoàn tất" }
           ]
         },
         {
