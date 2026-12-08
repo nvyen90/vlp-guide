@@ -1311,7 +1311,7 @@
                   <div class="task-title">${t.title}</div>
                   <div class="task-foot">
                     <span class="sys-tag sys-${t.system}">${t.system}</span>
-                    <span class="open-link">${hasGuide ? "Xem →" : "Chưa có hướng dẫn"}</span>
+                    ${hasGuide ? "" : `<span class="open-link">Chưa có hướng dẫn</span>`}
                   </div>
                 </div>
               </div>`;
