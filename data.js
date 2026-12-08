@@ -637,7 +637,7 @@ window.VLP_GUIDE_DATA = {
         {
           id: "bttg-4",
           group: "Thu gom đơn không có số hiệu",
-          title: "Thu gom đối với KH không nhập App",
+          title: "Thu gom đối với KH không nhập App (nhập số lượng)",
           system: "Postman App",
           description: "Trên Postman App: mở nhiệm vụ lấy hàng không có đơn hàng, bấm Xác nhận tất cả, nhập số lượng bưu gửi thực tế, tên người ký, lấy chữ ký điện tử, chụp ảnh người gửi/hàng và bấm Xác nhận.",
           steps: [
@@ -663,18 +663,46 @@ window.VLP_GUIDE_DATA = {
           ]
         },
         {
+          id: "bttg-self-create",
+          group: "Thu gom đơn không có số hiệu",
+          title: "Lên đơn đối với tin thu gom KH không nhập App",
+          system: "Postman App",
+          description: "Bưu tá tự tạo đơn hàng trực tiếp trên Postman App ngay trong nhiệm vụ thu gom không có đơn hàng: nhập thông tin người nhận, bưu kiện, chọn sản phẩm chuyển phát & dịch vụ GTGT (COD), gửi tạo đơn, thanh toán cước, lấy chữ ký và chụp ảnh giao nhận.",
+          steps: [
+            "Mở nhiệm vụ thu gom không có đơn hàng (In Progress): [1] Bấm nút Thêm ở góc trên phải để tạo đơn hàng mới.",
+            "Trên màn hình Tạo đơn hàng (thông tin Người gửi tự động điền sẵn): [1] Bấm vào mục Người nhận để nhập thông tin người nhận.",
+            "Trong màn hình Người nhận: [1] Chọn Phương thức giao hàng (Door Delivery), nhập Tên, Số điện thoại di động, Tỉnh/Phường(Xã) và Địa chỉ chi tiết (chọn trên bản đồ) → [2] Bấm Xác nhận.",
+            "Quay lại màn hình Tạo đơn hàng: [1] Bấm vào mục BƯU KIỆN & HÀNG HÓA (sau đó bấm + Thêm bưu kiện).",
+            "Trong màn hình Bưu kiện & Hàng hóa: [1] Nhập Trọng lượng (g), kích thước Dài / Rộng / Cao (cm) và Mô tả hàng hóa → [2] Bấm Xác nhận.",
+            "Tại mục SẢN PHẨM CHUYỂN PHÁT: [1] Chọn sản phẩm chuyển phát phù hợp (VD: Chuyển phát Tiêu chuẩn TMĐT) → [2] Bấm DỊCH VỤ GIÁ TRỊ GIA TĂNG (nếu đơn có COD hoặc dịch vụ GTGT khác).",
+            "Trong màn hình DỊCH VỤ GIÁ TRỊ GIA TĂNG: Bấm Thêm dịch vụ → [1] Chọn dịch vụ GTGT (VD: Phát hàng thu tiền COD) và nhập số tiền COD → Bấm Xong → Xác nhận.",
+            "Kiểm tra lại thông tin đơn hàng và Phí ước tính → [1] Bấm nút Gửi ở góc dưới phải để tạo đơn.",
+            "Đơn hàng mới tạo hiển thị trên CHI TIẾT NHIỆM VỤ: [1] Bấm Thanh toán để thu cước của khách hàng → [2] Sau khi thanh toán thành công, bấm Ký để lấy chữ ký giao nhận.",
+            "Trên màn hình THANH TOÁN ONLINE: [1] Chọn QR Ebanking (VietQR) hoặc [2] chọn Tiền mặt → Bấm Xác nhận thanh toán → Chọn Có.",
+            "Trên màn hình CONFIRM: Cho khách hàng ký Biên nhận (Chạm để ký → Xác nhận) và chụp/tải ảnh giao nhận tại Sender Photo * → [1] Kiểm tra đủ chữ ký & ảnh rồi bấm Xác nhận.",
+            "Hoàn tất lên đơn & thu gom: [1] Trạng thái nhiệm vụ chuyển sang Completed → [2] Trạng thái đơn hàng cập nhật Collected."
+          ],
+          video: "videos/bt-pickup-self-create.mp4",
+          images: [
+            { src: "images/bt-pickup-self-create/01_bam_them.png",           caption: "Mở nhiệm vụ thu gom không có đơn hàng → Bấm nút Thêm ở góc trên phải" },
+            { src: "images/bt-pickup-self-create/02_tao_don_nguoi_nhan.png", caption: "Màn hình Tạo đơn hàng → Bấm mục Người nhận để điền thông tin" },
+            { src: "images/bt-pickup-self-create/03_nhap_nguoi_nhan.png",    caption: "Chọn Phương thức giao hàng, nhập Tên, SĐT & Địa chỉ người nhận → Bấm Xác nhận" },
+            { src: "images/bt-pickup-self-create/04_them_buu_kien.png",      caption: "Bấm mục BƯU KIỆN & HÀNG HÓA (→ + Thêm bưu kiện)" },
+            { src: "images/bt-pickup-self-create/05_nhap_buu_kien.png",      caption: "Nhập Trọng lượng (g), kích thước Dài/Rộng/Cao (cm) & Mô tả hàng hóa → Bấm Xác nhận" },
+            { src: "images/bt-pickup-self-create/06_chon_san_pham.png",      caption: "Chọn Sản phẩm chuyển phát phù hợp → Bấm Dịch vụ giá trị gia tăng (nếu có)" },
+            { src: "images/bt-pickup-self-create/07_dich_vu_gtgt.png",       caption: "Chọn dịch vụ GTGT (VD: Phát hàng thu tiền COD) & nhập số tiền → Xác nhận" },
+            { src: "images/bt-pickup-self-create/08_gui_tao_don.png",        caption: "Kiểm tra Phí ước tính → Bấm nút Gửi để tạo đơn hàng" },
+            { src: "images/bt-pickup-self-create/09_thanh_toan_ky.png",      caption: "Đơn hàng mới tạo hiển thị → Bấm Thanh toán thu cước → Bấm Ký" },
+            { src: "images/bt-pickup-self-create/10_chon_pttt.png",          caption: "Chọn phương thức thanh toán VietQR hoặc Tiền mặt → Xác nhận thanh toán" },
+            { src: "images/bt-pickup-self-create/11_ky_va_chup_anh.png",     caption: "Lấy chữ ký Biên nhận & chụp ảnh giao nhận (Sender Photo) → Bấm Xác nhận" },
+            { src: "images/bt-pickup-self-create/12_hoan_thanh.png",         caption: "Nhiệm vụ chuyển Completed & đơn hàng chuyển Collected — Hoàn tất" }
+          ]
+        },
+        {
           id: "bttg-express-local",
           title: "Thu gom & phát đơn nội hạt (dịch vụ siêu tốc)",
           system: "Postman App",
           description: "Quy trình bưu tá thu gom và phát trực tiếp đơn nội hạt dịch vụ siêu tốc trên Postman App.",
-          steps: [],
-          images: []
-        },
-        {
-          id: "bttg-self-create",
-          title: "Tự lên đơn đối với tin thu gom KH không nhập App",
-          system: "Postman App",
-          description: "Bưu tá tự tạo đơn hàng và in vận đơn trực tiếp trên Postman App đối với tin thu gom không có đơn hàng.",
           steps: [],
           images: []
         }
